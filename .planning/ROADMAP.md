@@ -99,7 +99,7 @@
 
 | Phase | Focus | Requirements | Plans | Status |
 |-------|-------|--------------|-------|--------|
-| 1 | Diagnose | DISP-05 | 3/3 | In Progress |
+| 1 | Diagnose | DISP-05 | 3/3 | Complete ✓ |
 | 2 | Fix | DISP-01,02,03,04,06,07 | 2-3 | Pending |
 | 3 | Document | QUAL-01,02,03,04,05 | 2 | Pending |
 
