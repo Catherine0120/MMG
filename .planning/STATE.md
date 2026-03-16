@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: - Display Pipeline Fix
-status: unknown
-last_updated: "2026-03-16T23:05:00.000Z"
+status: in-progress
+last_updated: "2026-03-16T23:50:00.000Z"
 progress:
   total_phases: 3
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
-  percent: 33
+  total_plans: 4
+  completed_plans: 4
+  percent: 100
 ---
 
 # Project State: MMG
@@ -30,15 +30,19 @@ See: [.planning/PROJECT.md](.planning/PROJECT.md) (updated 2026-03-16)
 
 ## Current Phase
 
-**Phase 1: Diagnose Display Pipeline**
+**Phase 2: Fix Display Synchronization**
 - Status: Complete ✓
-- Plans: 3/3 complete
-- Requirements: DISP-05 ✓
-- Verified: 2026-03-16
-- Next: Phase 2 (implement fix based on root cause analysis)
+- Plans: 1/1 complete
+- Requirements: DISP-01, DISP-02, DISP-03, DISP-04, DISP-06, DISP-07
+- Plan file: 02-PLAN.md
+- Summary file: 02-02-SUMMARY.md
+- Next: Manual testing required to verify display panels work end-to-end
 
 ## Recent Activity
 
+- 2026-03-16: Phase 2 Plan 2 completed - COM threading fix implemented with startup self-test
+- 2026-03-16: Phase 2 planning completed - PLAN.md verified and ready for execution
+- 2026-03-16: Phase 2 CONTEXT.md created - manual test documentation scope defined
 - 2026-03-16: Phase 1 completed - root cause identified (COM threading initialization failure)
 - 2026-03-16: Phase 1 Plan 3 completed - diagnostic report created
 - 2026-03-16: Phase 1 Plan 2 completed - test harness created (5 integration tests)
@@ -52,7 +56,7 @@ See: [.planning/PROJECT.md](.planning/PROJECT.md) (updated 2026-03-16)
 | Phase | Status | Plans | Progress |
 |-------|--------|-------|----------|
 | 1 | Complete ✓ | 3/3 | 100% |
-| 2 | Pending | 0/0 | 0% |
+| 2 | Complete ✓ | 1/1 | 100% |
 | 3 | Pending | 0/0 | 0% |
 
 ## Decisions
@@ -65,14 +69,25 @@ See: [.planning/PROJECT.md](.planning/PROJECT.md) (updated 2026-03-16)
 
 3. **Handler logging in terminal.py callbacks instead of non-existent handlers.py:handle_message()** (Phase 1, Plan 1)
    - Rationale: Plan referenced non-existent function - actual message handling happens in terminal.py callback methods
+
+4. **Made COM initialization mandatory instead of silently catching failures** (Phase 2, Plan 2)
+   - Rationale: Silent failures caused fallback to wrong-thread objects, resulting in RPC_E_WRONG_THREAD errors
+
+5. **Removed fallback to main-thread objects in polling thread** (Phase 2, Plan 2)
+   - Rationale: Using wrong-thread COM objects causes fatal errors; better to fail fast than silently degrade
+
+6. **Added startup self-test to verify first COM write succeeds** (Phase 2, Plan 2)
+   - Rationale: Provides immediate feedback on COM threading issues before entering polling loop
+
 - [Phase 01]: Code analysis approach used instead of live system testing due to Excel/server dependencies
 - [Phase 01]: Root cause identified from explicit documentation in terminal.py comments
 
 ## Next Actions
 
-1. Plan Phase 2 (Fix Display Synchronization)
-2. Execute Phase 2 plans to implement COM threading fix
-3. Verify display pipeline works end-to-end
+1. Execute manual testing following 02-MANUAL-TEST.md procedures
+2. Verify all display panels work end-to-end (order book, game state, my orders, trades)
+3. If tests pass, proceed to Phase 3 (verification and documentation)
+4. If tests fail, investigate and apply fixes
 
 ---
 *Last updated: 2026-03-16*

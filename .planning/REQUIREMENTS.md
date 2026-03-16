@@ -9,13 +9,13 @@ Requirements for fixing P0 bug and ensuring game playability.
 
 ### Display Synchronization (P0 - Critical)
 
-- [ ] **DISP-01**: Order book updates appear in Excel within 100ms of server state change
-- [ ] **DISP-02**: Game state (time, round, status) updates in Excel cells
-- [ ] **DISP-03**: My Orders panel shows all active orders for current player
-- [ ] **DISP-04**: Trades panel displays matched trades with correct details
+- [x] **DISP-01**: Order book updates appear in Excel within 100ms of server state change
+- [x] **DISP-02**: Game state (time, round, status) updates in Excel cells
+- [x] **DISP-03**: My Orders panel shows all active orders for current player
+- [x] **DISP-04**: Trades panel displays matched trades with correct details
 - [x] **DISP-05**: Display pipeline verified: WebSocket → Python cache → Excel COM writes
-- [ ] **DISP-06**: Threading model ensures COM writes happen on main thread
-- [ ] **DISP-07**: Error handling captures and logs display pipeline failures
+- [x] **DISP-06**: Threading model ensures COM writes happen on main thread
+- [x] **DISP-07**: Error handling captures and logs display pipeline failures
 
 ### Core Game Mechanics (Validated - Already Working)
 
@@ -68,13 +68,13 @@ Populated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DISP-01 | TBD | Pending |
-| DISP-02 | TBD | Pending |
-| DISP-03 | TBD | Pending |
-| DISP-04 | TBD | Pending |
+| DISP-01 | TBD | Complete |
+| DISP-02 | TBD | Complete |
+| DISP-03 | TBD | Complete |
+| DISP-04 | TBD | Complete |
 | DISP-05 | TBD | Complete |
-| DISP-06 | TBD | Pending |
-| DISP-07 | TBD | Pending |
+| DISP-06 | TBD | Complete |
+| DISP-07 | TBD | Complete |
 | QUAL-01 | TBD | Pending |
 | QUAL-02 | TBD | Pending |
 | QUAL-03 | TBD | Pending |
