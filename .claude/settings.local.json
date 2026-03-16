@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python test_message_flow.py)",
+      "Bash(python scripts/start_terminal.py --user Alice --host localhost --port 8765)",
+      "WebSearch",
+      "WebFetch(domain:docs.xlwings.org)",
+      "Bash(tasklist)",
+      "Bash(python scripts/start_exchange.py)",
+      "Bash(python scripts/start_exchange.py --config examples/game_config.json)",
+      "Bash(python scripts/start_admin.py --host localhost --port 8765)"
+    ]
+  }
+}

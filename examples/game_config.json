@@ -1,0 +1,26 @@
+{
+  "instruments": [
+    {
+      "symbol": "STOCK_A",
+      "fair_value": 100,
+      "description": "Tech Company"
+    },
+    {
+      "symbol": "STOCK_B",
+      "fair_value": 50,
+      "description": "Energy Company"
+    }
+  ],
+  "game_duration_seconds": 300,
+  "initial_capital": 100000,
+  "position_limit": 100,
+  "order_size_limit": 50,
+  "tick_size": 1,
+  "lot_size": 1,
+  "anonymous_orderbook": true,
+  "min_price": 1,
+  "max_price": 999999,
+  "admin_username": "ADMIN",
+  "host": "localhost",
+  "port": 8765
+}
