@@ -1,0 +1,20 @@
+{
+  "mode": "yolo",
+  "granularity": "coarse",
+  "parallelization": true,
+  "commit_docs": true,
+  "workflow": {
+    "research": {
+      "enabled": true,
+      "auto_approve": true
+    },
+    "plan_check": {
+      "enabled": true,
+      "auto_approve": true
+    },
+    "verifier": {
+      "enabled": true,
+      "auto_approve": true
+    }
+  }
+}
