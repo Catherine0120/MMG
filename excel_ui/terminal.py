@@ -311,6 +311,7 @@ class ExcelTerminal:
 
             # --- Game timer / state -------------------------------------------
             logger.info(f"[POLL] Updating UI: game_state={self.game_state}, remaining={self.remaining_seconds}")
+            logger.debug(f"[TERMINAL] Cache updated: game_state={self.game_state}, remaining_seconds={self.remaining_seconds}")
             ui_mgr.update_game_status(self.game_state, self.remaining_seconds)
 
             # --- Order book (for the currently-selected instrument) -----------
@@ -324,15 +325,24 @@ class ExcelTerminal:
                 book = self.order_books.get(instr)
                 if book is None:
                     book = next(iter(self.order_books.values()))
+                symbol = book.get("symbol", "")
+                bids_count = len(book.get("bids", []))
+                asks_count = len(book.get("asks", []))
+                logger.debug(f"[TERMINAL] Cache updated: order_book symbol={symbol}, bids={bids_count}, asks={asks_count}")
                 ui_mgr.update_order_book(book)
 
             # --- My open orders -----------------------------------------------
+            logger.debug(f"[TERMINAL] Cache updated: my_orders count={len(self.my_orders)}")
             ui_mgr.update_my_orders(self.my_orders)
 
             # --- Portfolio ----------------------------------------------------
+            cash = self.portfolio.get("cash") if self.portfolio else None
+            positions_count = len(self.portfolio.get("positions", [])) if self.portfolio else 0
+            logger.debug(f"[TERMINAL] Cache updated: portfolio cash={cash}, positions={positions_count}")
             ui_mgr.update_portfolio(self.portfolio)
 
             # --- Recent trades ------------------------------------------------
+            logger.debug(f"[TERMINAL] Cache updated: recent_trades count={len(self.recent_trades)}")
             ui_mgr.update_recent_trades(self.recent_trades)
 
             # --- Game event log -----------------------------------------------
@@ -554,6 +564,9 @@ class ExcelTerminal:
     def _on_order_book_update(self, payload: dict) -> None:
         # Cache only — UI is pushed by _poll_incoming on the COM-safe daemon thread.
         symbol = payload.get("symbol")
+        bids_count = len(payload.get("bids", []))
+        asks_count = len(payload.get("asks", []))
+        logger.debug(f"[HANDLERS] Handling order_book_update: symbol={symbol}, bids={bids_count}, asks={asks_count}")
         if symbol:
             self.order_books[symbol] = payload
 
@@ -561,6 +574,7 @@ class ExcelTerminal:
         # Cache only — _poll_incoming pushes to Excel.
         order_id = payload.get("order_id")
         status = payload.get("status", "")
+        logger.debug(f"[HANDLERS] Handling order_update: order_id={order_id}, status={status}")
         if order_id is not None:
             updated = False
             for i, o in enumerate(self.my_orders):
@@ -576,6 +590,11 @@ class ExcelTerminal:
 
     def _on_trade(self, payload: dict) -> None:
         # Cache only.
+        trade_id = payload.get("trade_id")
+        symbol = payload.get("symbol")
+        price = payload.get("price")
+        quantity = payload.get("quantity")
+        logger.debug(f"[HANDLERS] Handling trade: trade_id={trade_id}, symbol={symbol}, price={price}, quantity={quantity}")
         self.recent_trades.insert(0, payload)
         self.recent_trades = self.recent_trades[:20]
 
@@ -583,13 +602,14 @@ class ExcelTerminal:
         # Cache only.
         import logging
         logger = logging.getLogger("mmg.terminal")
+        event_type = payload.get("event_type", "")
+        logger.debug(f"[HANDLERS] Handling game_event: event_type={event_type}")
         logger.info(f"[TERMINAL] _on_game_event called: {payload}")
 
         self.game_events.insert(0, payload)
         self.game_events = self.game_events[:20]
 
         # Update game_state based on event_type
-        event_type = payload.get("event_type", "")
         logger.info(f"[TERMINAL] event_type={event_type}, current game_state={self.game_state}")
 
         if event_type == "GAME_START":
@@ -610,6 +630,9 @@ class ExcelTerminal:
 
     def _on_portfolio_update(self, payload: dict) -> None:
         # Cache only — _poll_incoming pushes to Excel.
+        cash = payload.get("cash")
+        positions_count = len(payload.get("positions", []))
+        logger.debug(f"[HANDLERS] Handling portfolio_update: cash={cash}, positions={positions_count}")
         self.portfolio = payload
 
     def _on_game_result(self, payload: dict) -> None:

@@ -99,6 +99,8 @@ class ClientConnector:
         out: list[dict] = []
         while True:
             try:
+                queue_depth = self.incoming_queue.qsize()
+                logger.debug(f"[CONNECTOR] Queue get: depth={queue_depth} before get")
                 out.append(self.incoming_queue.get_nowait())
             except queue.Empty:
                 break
@@ -209,6 +211,8 @@ class ClientConnector:
             try:
                 parsed = json.loads(raw)
                 msg_type = parsed.get("type", "UNKNOWN")
+                payload_size = len(raw) if isinstance(raw, (str, bytes)) else 0
+                logger.debug(f"[CONNECTOR] Received message: type={msg_type}, size={payload_size} bytes")
                 logger.info(f"[CONNECTOR] Received: {msg_type}")
             except Exception:
                 parsed = {
@@ -218,3 +222,5 @@ class ClientConnector:
                     "request_id": None,
                 }
             self.incoming_queue.put(parsed)
+            queue_depth = self.incoming_queue.qsize()
+            logger.debug(f"[CONNECTOR] Queue put: depth={queue_depth} after put")

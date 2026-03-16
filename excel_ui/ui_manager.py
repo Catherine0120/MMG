@@ -585,6 +585,7 @@ class UIManager:
         """Update game state and timer display."""
         if self.sheet is None:
             return
+        logger.debug(f"[UI_MANAGER] COM write: update_game_status(), range={GAME_STATE_CELL}/{TIMER_CELL}, game_state={game_state}, remaining_seconds={remaining_seconds:.1f}")
         self.sheet[GAME_STATE_CELL].value = game_state
         secs = max(0, int(remaining_seconds))
         self.sheet[TIMER_CELL].value = f"{secs // 60:02d}:{secs % 60:02d}"
@@ -596,6 +597,8 @@ class UIManager:
             return
         bids = snapshot.get("bids", [])[:ORDER_BOOK_DISPLAY_LEVELS]
         asks = snapshot.get("asks", [])[:ORDER_BOOK_DISPLAY_LEVELS]
+        symbol = snapshot.get("symbol", "")
+        logger.debug(f"[UI_MANAGER] COM write: update_order_book({symbol}), range=A{BOOK_START_ROW}:E{BOOK_END_ROW}, bids={len(bids)}, asks={len(asks)}")
         rows = []
         for i in range(ORDER_BOOK_DISPLAY_LEVELS):
             bid = bids[i] if i < len(bids) else {}
@@ -624,6 +627,7 @@ class UIManager:
         """
         if self.sheet is None:
             return
+        logger.debug(f"[UI_MANAGER] COM write: update_my_orders(), range=A{ORDERS_START_ROW}:H{ORDERS_END_ROW}, orders_count={len(orders)}")
         self._clear_range(self.sheet, f"A{ORDERS_START_ROW}", f"H{ORDERS_END_ROW}")
         self._clear_shapes_by_prefix(self.sheet, "MMG_CANCEL_")
 
@@ -675,6 +679,9 @@ class UIManager:
         """Write cash, positions, and PnL to the portfolio region."""
         if self.sheet is None:
             return
+        cash = portfolio.get("cash", 0)
+        positions_count = len(portfolio.get("positions", {}))
+        logger.debug(f"[UI_MANAGER] COM write: update_portfolio(), range=J{PORT_POS_START_ROW}:M{PORT_POS_START_ROW+positions_count}, cash={cash}, positions={positions_count}")
         self.sheet[PORT_CASH_CELL].value = portfolio.get("cash", 0)
         self.sheet[PORT_AVAIL_CASH_CELL].value = portfolio.get("available_cash", 0)
         positions = portfolio.get("positions", {})
@@ -694,6 +701,7 @@ class UIManager:
         """Write global trade tape (all participants' trades, most recent first)."""
         if self.sheet is None:
             return
+        logger.debug(f"[UI_MANAGER] COM write: update_recent_trades(), range=O{GLOBAL_TRADES_START_ROW}:S{GLOBAL_TRADES_START_ROW+len(trades)}, trades_count={len(trades)}")
         rows = [["Time", "Symbol", "Price", "Qty", "Aggressor"]]
         for t in trades[:RECENT_TRADES_DISPLAY]:
             rows.append([t.get("timestamp"), t.get("symbol"), t.get("price"), t.get("quantity"), t.get("aggressor_side")])
