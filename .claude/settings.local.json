@@ -1,6 +1,7 @@
 {
   "permissions": {
     "allow": [
+      "Bash",
       "Bash(python test_message_flow.py)",
       "Bash(python scripts/start_terminal.py --user Alice --host localhost --port 8765)",
       "WebSearch",
@@ -8,7 +9,33 @@
       "Bash(tasklist)",
       "Bash(python scripts/start_exchange.py)",
       "Bash(python scripts/start_exchange.py --config examples/game_config.json)",
-      "Bash(python scripts/start_admin.py --host localhost --port 8765)"
+      "Bash(python scripts/start_admin.py --host localhost --port 8765)",
+      "WebFetch(domain:github.com)",
+      "Bash(npx get-shit-done-cc@latest)",
+      "Read(//c/Users/cathe/.claude/commands/**)",
+      "Read(//d/Desktop/Catherine/6 Princeton University/Quant Lab/MMG/$USERPROFILE/.claude/**)",
+      "Bash(wc -l .planning/codebase/*.md)",
+      "Bash(grep -E '\\(sk-[a-zA-Z0-9]{20,}|sk_live_[a-zA-Z0-9]+|sk_test_[a-zA-Z0-9]+|ghp_[a-zA-Z0-9]{36}|gho_[a-zA-Z0-9]{36}|glpat-[a-zA-Z0-9_-]+|AKIA[A-Z0-9]{16}|xox[baprs]-[a-zA-Z0-9-]+|-----BEGIN.*PRIVATE KEY|eyJ[a-zA-Z0-9_-]+\\\\.eyJ[a-zA-Z0-9_-]+\\\\.\\)' .planning/codebase/*.md)",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"docs: map existing codebase\" --files .planning/codebase/*.md)",
+      "Skill(gsd:new-project)",
+      "Skill(gsd:new-project:*)",
+      "Skill(gsd:progress)",
+      "Skill(gsd:progress:*)",
+      "Skill(gsd:discuss-phase)",
+      "Skill(gsd:discuss-phase:*)",
+      "Bash(pytest tests/test_display_pipeline.py -v --tb=short)",
+      "Bash(python -m pytest tests/test_display_pipeline.py -v --tb=short)",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" state advance-plan)",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" roadmap update-plan-progress 1)",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" requirements mark-complete DISP-05)",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"docs\\(01-02\\): complete test harness plan\" --files .planning/phases/01-diagnose-display-pipeline/01-02-SUMMARY.md .planning/STATE.md .planning/ROADMAP.md .planning/REQUIREMENTS.md)",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" state update-progress)",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" state record-metric --phase \"01-diagnose-display-pipeline\" --plan \"01\" --duration \"341\" --tasks \"6\" --files \"4\")",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" state add-decision --phase \"01-diagnose-display-pipeline\" --summary \"Logging configuration in start_terminal.py as entry point\")",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" state add-decision --phase \"01-diagnose-display-pipeline\" --summary \"Log before COM writes to capture intent even if write fails\")",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" state add-decision --phase \"01-diagnose-display-pipeline\" --summary \"Handler logging in terminal.py callbacks instead of non-existent handlers.py:handle_message\\(\\)\")",
+      "Bash(node \"C:/Users/cathe/.claude/get-shit-done/bin/gsd-tools.cjs\" state record-session --stopped-at \"Completed 01-diagnose-display-pipeline-01-PLAN.md\")"
     ]
   }
 }
