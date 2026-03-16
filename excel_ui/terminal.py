@@ -238,30 +238,49 @@ class ExcelTerminal:
         its own xlwings objects rather than using objects created on the main
         thread. We reconnect to the workbook using its saved path.
         """
+        # COM initialization is mandatory for thread-local Excel access
         try:
             import pythoncom  # type: ignore
             pythoncom.CoInitialize()
-        except Exception:
-            logger.debug("pythoncom.CoInitialize() unavailable or already initialised.")
+            logger.info("[POLL] COM initialized on polling thread")
+        except ImportError:
+            logger.critical("[POLL] pythoncom not available - cannot initialize COM")
+            raise
+        except Exception as exc:
+            # CoInitialize can return S_FALSE if already initialized, which is OK
+            # But other failures are fatal
+            logger.critical(f"[POLL] COM initialization failed: {exc}")
+            raise
 
-        # Create thread-local xlwings objects
-        thread_wb = None
-        thread_ui_manager = None
+        # Create thread-local xlwings objects - mandatory for correct COM threading
+        if not self._workbook_path:
+            logger.critical("[POLL] No workbook path available - cannot create thread-local objects")
+            raise RuntimeError("Workbook path not set before polling started")
+
         try:
             import xlwings as xw  # type: ignore
-            if self._workbook_path:
-                # Reconnect to the workbook from this thread
-                thread_wb = xw.Book(self._workbook_path)
-                safe_user = self._safe_username()
-                cmd_subdir = f"__mmg_cmds_{safe_user}"
-                thread_ui_manager = UIManager(thread_wb, cmd_subdir=cmd_subdir)
-                logger.info("[POLL] Thread-local xlwings objects created successfully")
-            else:
-                logger.warning("[POLL] No workbook path available, using main thread objects")
-                thread_ui_manager = self.ui_manager
+            # Reconnect to the workbook from this thread
+            thread_wb = xw.Book(self._workbook_path)
+            safe_user = self._safe_username()
+            cmd_subdir = f"__mmg_cmds_{safe_user}"
+            thread_ui_manager = UIManager(thread_wb, cmd_subdir=cmd_subdir)
+            logger.info("[POLL] Thread-local xlwings objects created successfully")
         except Exception as exc:
-            logger.error(f"[POLL] Failed to create thread-local xlwings objects: {exc}")
-            thread_ui_manager = self.ui_manager
+            logger.critical(f"[POLL] Failed to create thread-local xlwings objects: {exc}", exc_info=True)
+            raise RuntimeError(f"Cannot create thread-local Excel objects: {exc}") from exc
+
+        # Startup self-test: verify first COM write succeeds
+        try:
+            logger.info("[POLL] Running startup self-test: attempting first COM write")
+            import time as time_module
+            test_start = time_module.time()
+            # Perform a simple write operation to verify COM threading works
+            thread_ui_manager.update_connection_status("TESTING")
+            test_duration = time_module.time() - test_start
+            logger.info(f"[POLL] Startup self-test PASSED: COM write succeeded in {test_duration:.3f}s")
+        except Exception as exc:
+            logger.critical(f"[POLL] Startup self-test FAILED: First COM write failed: {exc}", exc_info=True)
+            raise RuntimeError(f"COM threading self-test failed: {exc}") from exc
 
         try:
             interval = max(0.05, UI_POLL_INTERVAL_MS / 1000.0)
@@ -363,7 +382,15 @@ class ExcelTerminal:
 
             ui_mgr.refresh_input_emphasis()
             self._handle_action_clicks_fallback()
+        except KeyboardInterrupt:
+            # Allow clean shutdown
+            logger.info("[POLL] Keyboard interrupt received")
+            raise
         except Exception as exc:
+            # Log non-fatal errors but allow fatal COM errors to propagate
+            if "RPC_E_WRONG_THREAD" in str(exc) or "CoInitialize" in str(exc):
+                logger.critical(f"[POLL] Fatal COM threading error: {exc}", exc_info=True)
+                raise
             logger.error(f"[POLL] Error updating UI: {exc}", exc_info=True)
 
     # ------------------------------------------------------------------
