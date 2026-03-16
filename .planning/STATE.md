@@ -17,9 +17,10 @@ See: [.planning/PROJECT.md](.planning/PROJECT.md) (updated 2026-03-16)
 ## Current Phase
 
 **Phase 1: Diagnose Display Pipeline**
-- Status: Not started
+- Status: In Progress
+- Current Plan: 2/3
 - Requirements: DISP-05
-- Next: Run `/gsd:plan-phase 1` to create detailed plan
+- Next: Execute Plan 3 (live system instrumentation)
 
 ## Recent Activity
 
@@ -28,19 +29,31 @@ See: [.planning/PROJECT.md](.planning/PROJECT.md) (updated 2026-03-16)
 - 2026-03-16: REQUIREMENTS.md defined (12 requirements)
 - 2026-03-16: ROADMAP.md created (3 phases)
 - 2026-03-16: Codebase mapping completed (4 maps)
+- 2026-03-16: Phase 1 Plan 2 completed - diagnostic test harness created
+- 2026-03-16: All 5 pipeline tests passing - components work in isolation
 
 ## Phase Status
 
 | Phase | Status | Plans | Progress |
 |-------|--------|-------|----------|
-| 1 | Pending | 0/0 | 0% |
+| 1 | In Progress | 2/3 | 67% |
 | 2 | Pending | 0/0 | 0% |
 | 3 | Pending | 0/0 | 0% |
 
+## Decisions
+
+1. **Mock xlwings with dual indexing syntax** (Phase 1, Plan 2)
+   - Support both `sheet[address]` and `sheet.range(address)` patterns
+   - Rationale: UIManager uses both syntaxes throughout codebase
+
+2. **Test callbacks directly rather than full message flow** (Phase 1, Plan 2)
+   - Callbacks invoked by API poller thread, not by _poll_incoming()
+   - Rationale: Isolates cache update logic from threading complexity
+
 ## Next Actions
 
-1. Run `/gsd:plan-phase 1` to create detailed plan for diagnosis
-2. Execute Phase 1 plans to identify root cause
+1. Execute Phase 1 Plan 3 (live system instrumentation)
+2. Analyze thread synchronization and timing issues
 3. Proceed to Phase 2 for fix implementation
 
 ---

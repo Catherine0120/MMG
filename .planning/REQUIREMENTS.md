@@ -13,7 +13,7 @@ Requirements for fixing P0 bug and ensuring game playability.
 - [ ] **DISP-02**: Game state (time, round, status) updates in Excel cells
 - [ ] **DISP-03**: My Orders panel shows all active orders for current player
 - [ ] **DISP-04**: Trades panel displays matched trades with correct details
-- [ ] **DISP-05**: Display pipeline verified: WebSocket → Python cache → Excel COM writes
+- [x] **DISP-05**: Display pipeline verified: WebSocket → Python cache → Excel COM writes
 - [ ] **DISP-06**: Threading model ensures COM writes happen on main thread
 - [ ] **DISP-07**: Error handling captures and logs display pipeline failures
 
@@ -72,7 +72,7 @@ Populated during roadmap creation.
 | DISP-02 | TBD | Pending |
 | DISP-03 | TBD | Pending |
 | DISP-04 | TBD | Pending |
-| DISP-05 | TBD | Pending |
+| DISP-05 | TBD | Complete |
 | DISP-06 | TBD | Pending |
 | DISP-07 | TBD | Pending |
 | QUAL-01 | TBD | Pending |
