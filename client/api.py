@@ -292,6 +292,8 @@ class TradingAPI:
         holder: list[dict] = []
         self._pending[request_id] = (event, holder)
         try:
+            import logging as _logging
+            _logging.getLogger("mmg.client").info("[API] _send_and_wait: type=%s req_id=%s", msg_type.value, request_id)
             self.connector.send({"type": msg_type.value, "payload": payload, "request_id": request_id, "timestamp": time.time()})
             if not event.wait(timeout=timeout):
                 raise TimeoutError(f"Timeout waiting for {msg_type.value}")

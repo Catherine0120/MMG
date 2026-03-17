@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 import logging
 import pathlib
+import queue
 import re
 import threading
 import time
@@ -84,6 +85,18 @@ class ExcelTerminal:
         # Command queue directory — set in _save_as_xlsm(), per-user
         self.cmd_queue_dir: pathlib.Path | None = None
 
+        # UI event queue: daemon thread enqueues events, main thread consumes
+        # and performs Excel COM operations (Solution A for COM threading bug)
+        self.ui_event_queue: queue.Queue = queue.Queue()
+
+        # Latest UI state snapshot for high-frequency state (connection, game, order book).
+        # Written by daemon thread, read by main thread. Atomic dict replacement under GIL.
+        self._ui_snapshot: dict = {}
+
+        # Urgent render flags set by WS callbacks; cleared by main thread after rendering.
+        # Ensures state transitions (GAME_START etc.) appear in the next 100ms cycle.
+        self._urgent_ui_flags: dict = {}
+
         self._poll_thread: threading.Thread | None = None
         self._stop_event = threading.Event()
 
@@ -132,8 +145,14 @@ class ExcelTerminal:
 
         self.ui_manager.update_connection_status(False, None, username)
 
-        # Save as .xlsm so VBA macros are persisted and ThisWorkbook.Path is set
-        self._save_as_xlsm()
+        # Initialize command queue directory using the same root as VBA injection.
+        # Path must match CMD_DIR baked into the VBA module by _inject_vba_module().
+        # This replaces the old _save_as_xlsm() call which was the only place that
+        # set cmd_queue_dir — workbook save is not required for the queue to work.
+        project_root = pathlib.Path(__file__).resolve().parent.parent
+        self.cmd_queue_dir = project_root / cmd_subdir
+        self.cmd_queue_dir.mkdir(parents=True, exist_ok=True)
+        logger.info("[TERMINAL] Command queue directory: %s", self.cmd_queue_dir)
 
         # Connect to exchange
         self.api = TradingAPI()
@@ -163,6 +182,16 @@ class ExcelTerminal:
         )
         self._poll_thread.start()
 
+        # Main thread event loop: consume UI events and perform Excel COM operations
+        logger.info("[TERMINAL] Entering main UI event loop (Ctrl+C to exit)")
+        try:
+            while True:
+                self._consume_ui_events()
+                time.sleep(0.1)  # 100ms cycle, responsive to UI updates
+        except KeyboardInterrupt:
+            logger.info("[TERMINAL] Shutting down...")
+            self.shutdown()
+
     def shutdown(self) -> None:
         """Stop polling, disconnect, stop bot, close Excel."""
         self._stop_event.set()
@@ -179,182 +208,240 @@ class ExcelTerminal:
     # ------------------------------------------------------------------
 
     def _save_as_xlsm(self) -> None:
-        """Save the workbook as mmg_terminal.xlsm in the project root.
+        """DEPRECATED — do not call.
 
-        After saving, sets self.cmd_queue_dir to <workbook_dir>/__mmg_cmds
-        and creates that directory so VBA can immediately write command files.
+        cmd_queue_dir is now initialized directly in launch() using the same
+        project_root formula as _inject_vba_module(), so workbook save is not
+        required for the VBA command queue to function.
 
-        The file is saved using the COM SaveAs API with FileFormat=52
-        (xlOpenXMLWorkbookMacroEnabled) to ensure the .xlsm container format
-        is used even though no VBA is loaded yet (it will be injected from
-        the UIManager.setup_layout call that injects the VBA module).
+        Retained for reference only. Will be removed in a future cleanup.
         """
-        if self.wb is None:
-            return
-        # Project root is two levels up from this file (excel_ui/terminal.py)
-        project_root = pathlib.Path(__file__).resolve().parent.parent
-        safe_user = self._safe_username()
-        # Per-user filename avoids the "Cannot access" lock error when multiple
-        # terminals run simultaneously (e.g. Alice + Bob both open at once).
-        xlsm_filename = f"mmg_terminal_{safe_user}.xlsm"
-        xlsm_path = project_root / xlsm_filename
-        try:
-            self.wb.api.SaveAs(Filename=str(xlsm_path), FileFormat=_XL_FORMAT_XLSM)
-            self._workbook_path = str(xlsm_path)  # Store path for polling thread
-            logger.info("Workbook saved as %s", xlsm_path)
-        except Exception as exc:
-            logger.warning("SaveAs xlsm failed (%s); continuing without file save.", exc)
-            # Even if SaveAs fails, store the workbook path for thread-local reconnection
-            try:
-                self._workbook_path = self.wb.fullname
-            except Exception:
-                pass
-
-        # Per-user command queue directory matches what the VBA module was compiled with.
-        try:
-            wb_full = self.wb.fullname
-            wb_dir = pathlib.Path(wb_full).parent if wb_full else project_root
-        except Exception:
-            wb_dir = project_root
-        cmd_subdir = f"__mmg_cmds_{safe_user}"
-        self.cmd_queue_dir = wb_dir / cmd_subdir
-        self.cmd_queue_dir.mkdir(parents=True, exist_ok=True)
-        logger.info("Command queue directory: %s", self.cmd_queue_dir)
+        import warnings
+        warnings.warn(
+            "_save_as_xlsm() is deprecated and has no effect. "
+            "cmd_queue_dir is set in launch().",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return
 
     # ------------------------------------------------------------------
     # Polling loop
     # ------------------------------------------------------------------
 
     def _poll_loop(self) -> None:
-        """Daemon thread: refresh UI and drain VBA command queue every tick.
+        """Daemon thread: enqueue UI events and drain VBA command queue every tick.
 
-        COM must be initialised on every thread that calls into Excel.  Without
-        this the xlwings cell-write calls in _poll_incoming raise silently (all
-        errors are swallowed by the try/except in that method), producing the
-        symptom of buttons working (pure file/WebSocket I/O) while the display
-        never updates.
+        This thread NO LONGER makes Excel COM calls directly. Instead, it:
+        1. Enqueues UI update events via _poll_incoming() (no COM)
+        2. Processes VBA command files via _poll_cmd_queue() (file I/O only)
 
-        CRITICAL: To avoid RPC_E_WRONG_THREAD errors, this thread must create
-        its own xlwings objects rather than using objects created on the main
-        thread. We reconnect to the workbook using its saved path.
+        The main thread consumes the UI event queue and performs all COM operations.
+        This is Solution A: queue-based architecture to avoid RPC_E_WRONG_THREAD.
         """
-        try:
-            import pythoncom  # type: ignore
-            pythoncom.CoInitialize()
-        except Exception:
-            logger.debug("pythoncom.CoInitialize() unavailable or already initialised.")
-
-        # Create thread-local xlwings objects
-        thread_wb = None
-        thread_ui_manager = None
-        try:
-            import xlwings as xw  # type: ignore
-            if self._workbook_path:
-                # Reconnect to the workbook from this thread
-                thread_wb = xw.Book(self._workbook_path)
-                safe_user = self._safe_username()
-                cmd_subdir = f"__mmg_cmds_{safe_user}"
-                thread_ui_manager = UIManager(thread_wb, cmd_subdir=cmd_subdir)
-                logger.info("[POLL] Thread-local xlwings objects created successfully")
-            else:
-                logger.warning("[POLL] No workbook path available, using main thread objects")
-                thread_ui_manager = self.ui_manager
-        except Exception as exc:
-            logger.error(f"[POLL] Failed to create thread-local xlwings objects: {exc}")
-            thread_ui_manager = self.ui_manager
-
         try:
             interval = max(0.05, UI_POLL_INTERVAL_MS / 1000.0)
             while not self._stop_event.is_set():
-                self._poll_incoming(thread_ui_manager)
+                self._poll_incoming()
                 self._poll_cmd_queue()
                 time.sleep(interval)
-        finally:
-            try:
-                import pythoncom  # type: ignore
-                pythoncom.CoUninitialize()
-            except Exception:
-                pass
+        except Exception as exc:
+            logger.error(f"[POLL] Poll loop error: {exc}", exc_info=True)
 
     def _poll_incoming(self, ui_manager: UIManager | None = None) -> None:
-        """Push cached WebSocket state to Excel UI.
+        """Enqueue UI update events from cached WebSocket state.
 
         WebSocket callbacks run in the asyncio/WebSocket thread where Excel COM
-        is not initialised.  They only update Python-side caches.  This method
-        runs on the daemon polling thread (COM-safe) and does all the actual
-        cell writes.
+        is not initialised. They only update Python-side caches. This method
+        runs on the daemon polling thread and enqueues UI update events for the
+        main thread to consume and execute (Solution A: queue-based architecture).
 
         Args:
-            ui_manager: Thread-local UIManager instance. If None, uses self.ui_manager.
+            ui_manager: Unused (kept for compatibility). Events are enqueued, not executed.
         """
-        import logging
-        logger = logging.getLogger("mmg.terminal")
-
-        ui_mgr = ui_manager or self.ui_manager
-        if ui_mgr is None:
-            return
         try:
             # --- Layout rebuild triggered by _on_initial_sync -----------------
-            # Instruments are now known; setup_layout must run on a COM thread.
             if self._layout_dirty and self._layout_instruments:
                 self._layout_dirty = False
-                ui_mgr.setup_layout(instruments=self._layout_instruments)
-                # setup_layout clears the sheet, so immediately restore status
-                ui_mgr.update_connection_status(
-                    self._is_connected, self._user_id, self._username
-                )
+                self.ui_event_queue.put({
+                    "type": "setup_layout",
+                    "instruments": self._layout_instruments.copy()
+                })
 
-            # --- Connection status --------------------------------------------
-            ui_mgr.update_connection_status(
-                self._is_connected, self._user_id, self._username
-            )
-
-            # --- Game timer / state -------------------------------------------
-            logger.info(f"[POLL] Updating UI: game_state={self.game_state}, remaining={self.remaining_seconds}")
-            ui_mgr.update_game_status(self.game_state, self.remaining_seconds)
-
-            # --- Order book (for the currently-selected instrument) -----------
-            if self.order_books:
-                try:
-                    instr = str(
-                        ui_mgr.sheet.range("B5").value or ""
-                    ).strip()
-                except Exception:
-                    instr = ""
-                book = self.order_books.get(instr)
-                if book is None:
-                    book = next(iter(self.order_books.values()))
-                ui_mgr.update_order_book(book)
+            # --- A': First batch → snapshot (connection, game, order_book) ----
+            # These are high-frequency state values; writing to a shared dict
+            # means the main thread always reads the latest value, never stale
+            # queue entries. Atomic dict replacement is safe under CPython's GIL.
+            self._ui_snapshot = {
+                "connection_status": {
+                    "connected": self._is_connected,
+                    "user_id": self._user_id,
+                    "username": self._username,
+                },
+                "game_status": {
+                    "state": self.game_state,
+                    "remaining_seconds": self.remaining_seconds,
+                },
+                "order_books": self.order_books.copy() if self.order_books else {},
+            }
 
             # --- My open orders -----------------------------------------------
-            ui_mgr.update_my_orders(self.my_orders)
+            self.ui_event_queue.put({
+                "type": "my_orders",
+                "orders": self.my_orders.copy()
+            })
 
             # --- Portfolio ----------------------------------------------------
-            ui_mgr.update_portfolio(self.portfolio)
+            self.ui_event_queue.put({
+                "type": "portfolio",
+                "portfolio": self.portfolio.copy()
+            })
 
             # --- Recent trades ------------------------------------------------
-            ui_mgr.update_recent_trades(self.recent_trades)
+            self.ui_event_queue.put({
+                "type": "recent_trades",
+                "trades": self.recent_trades.copy()
+            })
 
             # --- Game event log -----------------------------------------------
             if self.game_events:
-                ui_mgr.update_events(self.game_events)
+                self.ui_event_queue.put({
+                    "type": "game_events",
+                    "events": self.game_events.copy()
+                })
 
             # --- Bot status ---------------------------------------------------
             if self.bot_runner:
-                ui_mgr.update_bot_status(
-                    self.bot_runner.is_running, self.bot_runner.get_log(5)
-                )
+                self.ui_event_queue.put({
+                    "type": "bot_status",
+                    "is_running": self.bot_runner.is_running,
+                    "log": self.bot_runner.get_log(5)
+                })
 
             # --- Game result (show once then clear) ---------------------------
             if self._game_result is not None:
                 result = self._game_result
                 self._game_result = None
-                ui_mgr.show_results(result)
+                self.ui_event_queue.put({
+                    "type": "game_result",
+                    "result": result.copy()
+                })
 
-            ui_mgr.refresh_input_emphasis()
-            self._handle_action_clicks_fallback()
+            # --- UI refresh actions -------------------------------------------
+            self.ui_event_queue.put({
+                "type": "refresh_input_emphasis"
+            })
+
+            self.ui_event_queue.put({
+                "type": "handle_action_clicks_fallback"
+            })
+
         except Exception as exc:
-            logger.error(f"[POLL] Error updating UI: {exc}", exc_info=True)
+            logger.error(f"[POLL] Error enqueuing UI events: {exc}", exc_info=True)
+
+    def _consume_ui_events(self) -> None:
+        """Drain UI event queue and perform Excel COM operations.
+
+        Called from main thread only. Processes all pending events from the
+        queue populated by _poll_incoming() running on the daemon thread.
+        This is the Solution A architecture: all COM calls happen here.
+        """
+        ui_mgr = self.ui_manager
+        if ui_mgr is None:
+            return
+
+        # --- D': Urgent flags — state transitions render in next 100ms cycle --
+        # Set by WS callbacks (_on_game_event) to bypass snapshot lag.
+        if self._urgent_ui_flags.pop("game_status", False):
+            try:
+                ui_mgr.update_game_status(self.game_state, self.remaining_seconds)
+            except Exception as exc:
+                logger.error(f"[UI] Urgent game_status render error: {exc}", exc_info=True)
+
+        # --- A': Render snapshot (connection, game_status, order_book) --------
+        snapshot = self._ui_snapshot
+        if snapshot:
+            try:
+                cs = snapshot.get("connection_status", {})
+                if cs:
+                    ui_mgr.update_connection_status(
+                        cs["connected"], cs["user_id"], cs["username"]
+                    )
+
+                gs = snapshot.get("game_status", {})
+                if gs:
+                    ui_mgr.update_game_status(gs["state"], gs["remaining_seconds"])
+
+                books = snapshot.get("order_books", {})
+                if books:
+                    try:
+                        instr = str(ui_mgr.sheet.range("B5").value or "").strip()
+                    except Exception:
+                        instr = ""
+                    book = books.get(instr) or next(iter(books.values()), None)
+                    if book:
+                        ui_mgr.update_order_book(book)
+            except Exception as exc:
+                logger.error(f"[UI] Snapshot render error: {exc}", exc_info=True)
+
+        # --- Queue: my_orders, portfolio, recent_trades, game_events, etc. ----
+        processed = 0
+        while processed < 50:  # Limit per cycle to avoid blocking
+            try:
+                event = self.ui_event_queue.get_nowait()
+            except queue.Empty:
+                break
+
+            try:
+                event_type = event.get("type")
+                ui_mgr = self.ui_manager
+                if ui_mgr is None:
+                    continue
+
+                if event_type == "setup_layout":
+                    ui_mgr.setup_layout(instruments=event["instruments"])
+                    # setup_layout clears the sheet, so immediately restore status
+                    ui_mgr.update_connection_status(
+                        self._is_connected, self._user_id, self._username
+                    )
+
+                elif event_type == "my_orders":
+                    ui_mgr.update_my_orders(event["orders"])
+
+                elif event_type == "portfolio":
+                    ui_mgr.update_portfolio(event["portfolio"])
+
+                elif event_type == "recent_trades":
+                    ui_mgr.update_recent_trades(event["trades"])
+
+                elif event_type == "game_events":
+                    ui_mgr.update_events(event["events"])
+
+                elif event_type == "bot_status":
+                    ui_mgr.update_bot_status(
+                        event["is_running"],
+                        event["log"]
+                    )
+
+                elif event_type == "game_result":
+                    ui_mgr.show_results(event["result"])
+
+                elif event_type == "refresh_input_emphasis":
+                    ui_mgr.refresh_input_emphasis()
+
+                elif event_type == "handle_action_clicks_fallback":
+                    self._handle_action_clicks_fallback()
+
+                elif event_type == "notice":
+                    ui_mgr.show_notice(event["message"], is_error=event["is_error"])
+
+                else:
+                    logger.warning(f"[UI] Unknown event type: {event_type}")
+
+            except Exception as exc:
+                logger.error(f"[UI] Error processing event {event.get('type')}: {exc}", exc_info=True)
+
+            processed += 1
 
     # ------------------------------------------------------------------
     # VBA command queue processing
@@ -371,9 +458,11 @@ class ExcelTerminal:
             return
         for cmd_file in sorted(self.cmd_queue_dir.glob("cmd_*.json")):
             try:
+                logger.info("[CMD_QUEUE] Detected command file: %s", cmd_file.name)
                 text = cmd_file.read_text(encoding="utf-8")
                 cmd_file.unlink()  # delete before processing to avoid double-fire on error
                 data = json.loads(text)
+                logger.info("[CMD_QUEUE] Parsed command: %s", data)
                 self._execute_vba_command(data)
             except json.JSONDecodeError as exc:
                 logger.warning("Malformed command file %s: %s", cmd_file.name, exc)
@@ -403,7 +492,7 @@ class ExcelTerminal:
             except Exception:
                 params = {}
 
-        logger.debug("VBA command: %s %s", cmd, params)
+        logger.info("[VBA_CMD] Dispatching cmd=%r params=%s", cmd, params)
 
         try:
             if cmd == "connect":
@@ -496,16 +585,26 @@ class ExcelTerminal:
             self._is_connected = True
             self._user_id = ack.get("user_id")
             self._username = username
-            if self.ui_manager:
-                self.ui_manager.update_connection_status(True, self._user_id, username)
+            # Enqueue UI update instead of direct COM call
+            self.ui_event_queue.put({
+                "type": "connection_status",
+                "connected": True,
+                "user_id": self._user_id,
+                "username": username
+            })
             if self.api.initial_sync_payload:
                 self._on_initial_sync(self.api.initial_sync_payload)
             self.bot_runner = BotRunner(self.api)
         except Exception:
             self._is_connected = False
             self._user_id = None
-            if self.ui_manager:
-                self.ui_manager.update_connection_status(False, None, username)
+            # Enqueue UI update instead of direct COM call
+            self.ui_event_queue.put({
+                "type": "connection_status",
+                "connected": False,
+                "user_id": None,
+                "username": username
+            })
             raise
 
     def do_submit_order(
@@ -513,7 +612,9 @@ class ExcelTerminal:
     ) -> None:
         """Send a limit or market order to the exchange."""
         if self.api is None:
+            logger.warning("[SUBMIT] api is None — not connected, order dropped")
             return
+        logger.info("[SUBMIT] Calling api: symbol=%s side=%s type=%s price=%s qty=%s", symbol, side, order_type, price, quantity)
         try:
             if order_type == "LIMIT":
                 self.api.submit_limit_order(symbol, side, int(price or 0), int(quantity))
@@ -588,6 +689,11 @@ class ExcelTerminal:
         self.game_events.insert(0, payload)
         self.game_events = self.game_events[:20]
 
+        # ===== DIAGNOSTIC: Check payload structure =====
+        logger.info(f"[TERMINAL] Payload keys: {list(payload.keys())}")
+        logger.info(f"[TERMINAL] Payload game_state field: {payload.get('game_state', 'NOT_PRESENT')}")
+        # ===============================================
+
         # Update game_state based on event_type
         event_type = payload.get("event_type", "")
         logger.info(f"[TERMINAL] event_type={event_type}, current game_state={self.game_state}")
@@ -600,6 +706,10 @@ class ExcelTerminal:
             self.game_state = "RUNNING"
         elif event_type == "GAME_END":
             self.game_state = "ENDED"
+
+        # D': Signal main thread to render game_status immediately (bypass snapshot lag)
+        if event_type in ("GAME_START", "GAME_PAUSE", "GAME_RESUME", "GAME_END"):
+            self._urgent_ui_flags["game_status"] = True
 
         logger.info(f"[TERMINAL] Updated game_state to: {self.game_state}")
 
@@ -710,5 +820,8 @@ class ExcelTerminal:
 
     def _notice(self, message: str, error: bool = False) -> None:
         """Write a notice message to the UI if available."""
-        if self.ui_manager:
-            self.ui_manager.show_notice(message, is_error=error)
+        self.ui_event_queue.put({
+            "type": "notice",
+            "message": message,
+            "is_error": error
+        })

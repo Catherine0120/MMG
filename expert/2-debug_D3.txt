@@ -1,0 +1,398 @@
+这是我按照方案A重写代码后的测试结果：
+launch server
+launch admin pad
+launch Alice pad：
+PS D:\Desktop\Catherine\6 Princeton University\Quant Lab\MMG> python scripts/start_terminal.py --user Alice --host localhost --port 8765
+2026-03-17 00:21:13,264 - mmg.ui - INFO - Enabled AccessVBOM for Office 16.0
+2026-03-17 00:21:16,924 - mmg.ui - INFO - VBA module 'MMGMacros' injected (cmd_dir='D:\\Desktop\\Catherine\\6 Princeton University\\Quant Lab\\MMG\\__mmg_cmds_Alice').
+2026-03-17 00:21:18,765 - mmg.client - INFO - [CONNECTOR] Received: INITIAL_SYNC
+2026-03-17 00:21:18,804 - mmg.client - INFO - [API] Routing CONNECT_ACK to 0 callbacks
+2026-03-17 00:21:18,805 - mmg.client - INFO - [API] Routing INITIAL_SYNC to 1 callbacks
+2026-03-17 00:21:18,805 - mmg.terminal - INFO - [TERMINAL] _on_initial_sync called: game_state=WAITING, remaining=300.0
+2026-03-17 00:21:18,805 - mmg.terminal - INFO - [TERMINAL] After _on_initial_sync: self.game_state=WAITING, self.remaining_seconds=300.0
+2026-03-17 00:21:18,890 - mmg.terminal - INFO - [TERMINAL] _on_initial_sync called: game_state=WAITING, remaining=300.0
+2026-03-17 00:21:18,890 - mmg.terminal - INFO - [TERMINAL] After _on_initial_sync: self.game_state=WAITING, self.remaining_seconds=300.0
+2026-03-17 00:21:18,891 - mmg.terminal - INFO - [TERMINAL] Entering main UI event loop (Ctrl+C to exit)
+2026-03-17 00:21:21,060 - mmg.ui - INFO - VBA module 'MMGMacros' injected (cmd_dir='D:\\Desktop\\Catherine\\6 Princeton University\\Quant Lab\\MMG\\__mmg_cmds_Alice').
+
+在admin pad里面输入Start
+Alice输出：
+026-03-17 00:22:43,940 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 289.87938356399536}
+2026-03-17 00:22:43,941 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-17 00:22:43,941 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-17 00:22:43,942 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 289.87938356399536
+2026-03-17 00:22:44,933 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-17 00:22:44,951 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-17 00:22:44,952 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 288.86376905441284}
+2026-03-17 00:22:44,953 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-17 00:22:44,953 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-17 00:22:44,953 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 288.86376905441284
+2026-03-17 00:22:45,934 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-17 00:22:45,961 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-17 00:22:45,961 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 287.8624482154846}
+2026-03-17 00:22:45,961 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+
+但是Alice的D3 cell游戏状态没有从WAITING切换成RUNNING
+
+此时关闭Alice的excel，重新用python scripts/start_terminal.py --user Alice --host localhost --port 8765链接，可以看到正常切换成RUNNING，时间正在跑
+
+这是为什么？Alice有正确接到信息吗？为什么没有实时刷出来呢？
+
+你这次的信息已经很够了，能看出一件关键事：Alice 确实收到了 server 的实时消息，问题已经从“通信失败”缩小成了“收到消息后没有把 UI 重绘出来”。我先按日志把因果链拆一下，再给你最可能的代码级排查点。
+
+已思考 13s
+
+是的，Alice 已经正确接到信息了。
+从你贴的日志看，网络层基本没问题，问题在 “状态更新到了 Python 内存里，但没有实时写回 Excel D3”。
+
+先说结论
+
+你现在的现象说明：
+
+server → Alice connector 通信是通的
+
+GAME_EVENT/TIMER_UPDATE 已经到了 Alice
+
+self.game_state 和 self.remaining_seconds 也已经在 Python 里更新了
+
+但 Excel UI 没有在运行过程中被触发刷新
+
+重新打开 Alice 后，INITIAL_SYNC 把当前状态重新读了一遍，所以 D3 才显示正确
+
+所以这不是“没收到信息”，而是：
+
+收到信息以后，terminal 内部状态变了，但没有发生实时 render / flush 到 Excel。
+
+证据链
+
+你日志里这几行已经足够说明“消息到了”：
+
+[CONNECTOR] Received: GAME_EVENT
+[API] Routing GAME_EVENT to 1 callbacks
+[TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', ...}
+[TERMINAL] Updated game_state to: RUNNING
+[TERMINAL] Updated remaining_seconds to: ...
+
+这代表：
+
+connector 收到了 GAME_EVENT
+
+callback 被调用了
+
+_on_game_event() 跑了
+
+self.game_state = RUNNING 这一步也执行了
+
+所以 Alice 不是没接到信息。
+
+而“重启后能显示 RUNNING”又说明：
+
+Excel 文件本身没坏
+
+update_connection_status/update_game_status 之类写 Excel 的函数并非完全失效
+
+当前状态是能被渲染出来的，只是运行中没有触发渲染
+
+为什么重启后就正常了
+
+因为你重启 Alice 后，会重新走：
+
+Received: INITIAL_SYNC
+_on_initial_sync called: game_state=...
+
+这通常意味着启动时你会做一轮完整 UI 初始化，把当前状态写到表格里。
+也就是说：
+
+实时事件路径：状态更新了，但没 render 到 Excel
+
+启动同步路径：状态更新后做了 render，所以看起来正常
+
+这两个路径很可能不一致。
+
+最可能的根因
+
+我按概率排序：
+
+1. _on_game_event() 只更新了内存状态，没有 enqueue UI 刷新任务
+
+这是我觉得概率最高的。
+
+你现在大概率已经做成了方案 A：
+
+后台线程收到消息
+
+不直接碰 Excel
+
+改成放到主/UI线程处理
+
+但你可能只做了一半：
+
+你现在很可能是这样
+def _on_game_event(self, event):
+    self.game_state = ...
+    self.remaining_seconds = ...
+
+但没有：
+
+self.post_ui_task(self._render_game_status)
+
+或者没有：
+
+self._ui_queue.put(("render_game", ...))
+
+于是结果就是：
+
+Python 内存里的状态是新的
+
+Excel 单元格还是旧的
+
+这和你的现象完全一致。
+
+2. 你有 UI queue，但主循环没有持续 drain / flush
+
+比如你做了 queue，但主循环没有真的每隔几十毫秒消费：
+
+while True:
+    process_ui_queue()
+    time.sleep(0.1)
+
+或者循环被别的事情阻塞住了。
+
+不过从你日志里有持续 timer update 看，terminal 主进程应该还活着。
+所以这个比“根本没 enqueue render”概率略低一点。
+
+3. 你只在某些事件上刷新 UI，但 TIMER_UPDATE 没走刷新分支
+
+这也很常见。
+
+比如你代码可能是：
+
+if event_type == "GAME_STARTED":
+    enqueue_render()
+elif event_type == "ORDER_FILLED":
+    enqueue_render()
+
+但 TIMER_UPDATE 只更新了状态变量，没有刷新 D3。
+
+如果 admin 点了 Start 后，server 发给 Alice 的只是连续的 TIMER_UPDATE，而不是一个单独的 GAME_STARTED 事件，那 D3 就不会立刻变成 RUNNING。
+
+这个和你日志也挺吻合，因为你贴出来看到的是：
+
+event_type=TIMER_UPDATE, current game_state=RUNNING
+Updated game_state to: RUNNING
+
+说明 RUNNING 是从 TIMER_UPDATE 里带出来的，而不是某个独立“开始游戏”事件触发的。
+
+4. 写 Excel 的函数被调用了，但没有 calculate/screenupdating 或 workbook 引用不对
+
+这个可能性有，但比前面低。
+
+因为你关闭重开后能看到正确状态，说明写法本身不是完全错的。
+如果是 workbook/sheet 引用严重错误，重启后也不该这么稳定恢复。
+
+一个很关键的观察：你现在的问题已经不是 COM 线程报错了
+
+这其实是个好消息。
+
+之前的问题是：
+
+后台线程直接碰 Excel COM，炸 RPC_E_WRONG_THREAD
+
+现在没有这个报错了，说明你那部分重构大概率是有效的。
+只是新架构下又暴露出第二层问题：
+
+状态同步到了 terminal，但 UI render pipeline 没接上。
+
+也就是说你已经从“线程错误”推进到了“渲染链路漏了一步”。
+
+我最怀疑的代码形态
+
+你大概率有两类函数：
+
+事件回调层
+def _on_initial_sync(self, msg):
+    self.game_state = msg["game_state"]
+    self.remaining_seconds = msg["remaining"]
+    self._enqueue_ui_refresh()
+
+def _on_game_event(self, event):
+    self.game_state = ...
+    self.remaining_seconds = ...
+    # 这里可能漏了 _enqueue_ui_refresh()
+
+如果是这样，就完全解释通了：
+
+启动时 INITIAL_SYNC 能刷新 UI
+
+运行中 GAME_EVENT 只改内存，不刷 UI
+
+你现在最应该检查的具体地方
+
+直接去看下面几件事：
+
+A. _on_initial_sync() 和 _on_game_event() 的差异
+
+逐行对比这两个函数。
+
+重点看：
+
+_on_initial_sync() 结尾有没有调用
+
+self.request_ui_refresh()
+
+self._enqueue_ui_task(...)
+
+self._schedule_render(...)
+
+self.ui_queue.put(...)
+
+_on_game_event() 有没有同样的调用
+
+如果 initial sync 有，而 game event 没有，基本就找到了。
+
+B. 主 UI 循环到底在 render 什么
+
+你日志里有：
+
+[TERMINAL] Entering main UI event loop
+
+去看这个 loop 里做的是不是下面之一：
+
+while True:
+    self._process_ui_queue()
+    self._render_from_state()
+    time.sleep(...)
+
+还是只有：
+
+while True:
+    self._process_vba_commands()
+
+如果主循环只处理 Excel 按钮命令，但不根据最新状态刷新 UI，那也会出现你现在这个问题。
+
+C. TIMER_UPDATE 事件有没有被排除在 render 外
+
+检查有没有类似：
+
+if event_type == "TIMER_UPDATE":
+    return
+
+或者：
+
+if event_type in NON_RENDER_EVENTS:
+    ...
+
+有些人为了减少 Excel 写频率，会把 timer 事件只更新内存不更新表格。
+但你这里 D3 的游戏状态从 WAITING 切 RUNNING 是必须要刷的，所以如果这么做就会卡住。
+
+D. D3 的写入函数是谁在调用
+
+找一下所有写 D3 或游戏状态单元格的地方。
+
+你要确认：
+
+启动时是谁写的 D3
+
+实时事件时有没有走到同一个写函数
+
+如果只有 initial_render() 写 D3，而实时路径没走它，那就解释通了。
+
+你这个现象最像哪一种 bug
+
+我认为最像的是这个：
+
+def _on_initial_sync(self, msg):
+    self.game_state = msg["game_state"]
+    self.remaining_seconds = msg["remaining_seconds"]
+    self._ui_queue.put(("refresh_status",))
+
+def _on_game_event(self, event):
+    self.game_state = ...
+    self.remaining_seconds = ...
+    # 少了 self._ui_queue.put(("refresh_status",))
+
+所以：
+
+重连时 initial sync 刷新
+
+运行时 game event 不刷新
+
+关闭重开后又看起来“恢复正常”
+
+这和你现象几乎一一对应。
+
+还有一个小异常：_on_initial_sync 似乎被调用了两次
+
+你这里有两组几乎连续的日志：
+
+_on_initial_sync called...
+After _on_initial_sync...
+_on_initial_sync called...
+After _on_initial_sync...
+
+这说明可能有重复注册 callback，或者启动流程里 initial sync 被处理了两次。
+
+这不一定是 D3 不刷新的主因，但值得查，因为它说明你的 callback / subscription 机制可能还有重复绑定问题。
+你前面还有：
+
+[API] Routing CONNECT_ACK to 0 callbacks
+[API] Routing INITIAL_SYNC to 1 callbacks
+
+日志说 INITIAL_SYNC 路由到 1 个 callback，但 _on_initial_sync 却打印了两次，这有点可疑。
+可能是：
+
+同一个函数内部被调用两次
+
+或者你同时有“显式调用 + callback 调用”
+
+或者日志位置重复
+
+这个先记着，但不是最主要矛盾。
+
+你现在可以怎么验证，不改太多代码
+
+在 _on_game_event() 最后面加日志，看它有没有真的发 UI 刷新请求。
+
+比如你检查是否有这种路径：
+
+logger.info("[TERMINAL] enqueue UI refresh after GAME_EVENT")
+
+然后在主 UI 线程消费 queue 的地方加：
+
+logger.info("[UI_LOOP] processing task: refresh_status")
+
+再在真正写 D3 的地方加：
+
+logger.info("[UI] writing D3 game state = %s", self.game_state)
+
+如果你看到：
+
+_on_game_event 有日志
+
+但没有 enqueue UI refresh
+
+那就直接实锤。
+
+如果你看到：
+
+enqueue 了
+
+但 UI_LOOP 没处理
+
+那说明 queue 没被 drain。
+
+如果你看到：
+
+UI_LOOP 处理了
+
+但没写 D3
+
+那说明 render 函数漏更新状态单元格。
+
+如果你看到：
+
+写 D3 了
+
+Excel 还是没变
+
+那才去怀疑 workbook/sheet 引用或 Excel 刷新问题。

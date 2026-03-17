@@ -1,0 +1,9 @@
+阅读 @README.md  理解这个项目在做什么
+阅读 @MEMORY_BANK.md  理解这个项目的进展，重点理解目前user interface和server通信出了bug
+阅读 @expert/2-debug_D3.txt   这个是目前出bug的具体描述以及结局思路
+
+要求：
+1. plan阶段。你需要根据 @expert/2-debug_D3.txt   的bug分析和解决方案提议，结合具体的代码（请阅读相关代码文件），给出可执行的debug方案。如果有多种解决方案，你可以把解决方案的技术路径概述给我要我选择，并且提供判断依据，让我来选择。
+2. execute阶段。根据我们确定的plan来修改代码
+
+现在你先执行plan阶段，在我们选择方案之后，新建一个文件在./expert下叫做2-todo.md，写明你的具体操作方案。这样以后，我们再execute，并且创建 2-implementation_log.md记录操作和测试结果

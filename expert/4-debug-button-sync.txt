@@ -1,0 +1,49 @@
+Debug Report: User Submit Order 无法在 Admin 侧显示
+现象
+
+User 在 Excel UI 中点击 Submit Order 后，Admin 界面没有看到任何相关打印或订单变化。
+
+可能原因
+
+问题可能出现在以下任一环节：
+
+Excel 按钮/VBA 未成功触发，未生成 command file
+
+User terminal 未读到或未正确处理 submit_order 命令
+
+User terminal 调用了 API，但 server 未收到订单请求
+
+Server 已处理订单，但未成功广播到 Admin
+
+Admin 收到更新，但 UI 未刷新显示
+
+排查思路
+
+将链路拆分为：
+
+Excel Button/VBA → command file → user terminal handler → API/server → admin update
+
+通过在每一层加入最小日志，确定断点位置。
+
+建议日志点
+User terminal
+
+检测到 command file
+
+解析到 submit_order
+
+进入 submit order handler
+
+调用 api.submit_order(...)
+
+Server
+
+收到 submit_order 请求
+
+处理结果（accepted/rejected）
+
+Admin
+
+收到 order update / book update
+
+开始渲染对应 UI

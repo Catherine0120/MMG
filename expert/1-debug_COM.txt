@@ -1,0 +1,240 @@
+我在写一个excel作为UI的MMG （market making game）游戏，然后目前在user excel interface和server通信上出了一些问题，打开user会发现在打印： 2026-03-16 21:23:27,444 - mmg.terminal - ERROR - [POLL] Error updating UI: (-2147417842, '应用程序调用一个已为另一线程整理的接口。', None, None) Traceback (most recent call last): File "D:\Desktop\Catherine\6 Princeton University\Quant Lab\MMG\excel_ui\terminal.py", line 308, in _poll_incoming ui_mgr.update_connection_status( ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^ self._is_connected, self._user_id, self._username ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ) ^ File "D:\Desktop\Catherine\6 Princeton University\Quant Lab\MMG\excel_ui\ui_manager.py", line 578, in update_connection_status File "D:\Desktop\Catherine\6 Princeton University\Quant Lab\MMG\excel_ui\ui_manager.py", line 578, in update_connection_status self.sheet[CONN_STATUS_CELL].value = "Connected" if connected else "Disconnected" ~~~~~~~~~~^^^^^^^^^^^^^^^^^^ ~~~~~~~~~~^^^^^^^^^^^^^^^^^^ File "C:\Users\cathe\AppData\Local\Programs\Python\Python313\Lib\site-packages\xlwings\main.py", line 1771, in __getitem__ return self.range(item) ~~~~~~~~~~^^^^^^ File "C:\Users\cathe\AppData\Local\Programs\Python\Python313\Lib\site-packages\xlwings\main.py", line 1460, in range return Range(impl=self.impl.range(cell1, cell2)) ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^ File "C:\Users\cathe\AppData\Local\Programs\Python\Python313\Lib\site-packages\xlwings\_xlwindows.py", line 1025, in range xl1 = self.xl.Range(arg1) File "C:\Users\cathe\AppData\Local\Programs\Python\Python313\Lib\site-packages\xlwings\_xlwindows.py", line 122, in __call__ v = self.__method(*args, **kwargs) File "C:\Users\cathe\AppData\Local\Temp\gen_py\3.13\00020813-0000-0000-C000-000000000046x0x1x9.py", line 47496, in Range ret = self._oleobj_.InvokeTypes(197, LCID, 2, (9, 0), ((12, 1), (12, 17)),Cell1 , Cell2) pywintypes.com_error: (-2147417842, '应用程序调用一个已为另一线程整理的接口。', None, None) 能帮我解释一下吗？如果你需要更多的信息或者上下文可以告诉我
+
+
+
+可以，这个报错其实指向性很强。
+
+你现在遇到的不是“server 发来的消息内容错了”，而是 Excel COM / xlwings 的线程模型错了。
+错误码 -2147417842 对应 0x8001010E = RPC_E_WRONG_THREAD，意思是：
+
+你当前这段代码正在一个线程里，去调用一个 属于另一个线程 的 COM 接口。
+
+结合你的栈，问题很清楚：
+
+terminal.py 里的 _poll_incoming
+
+调了 ui_mgr.update_connection_status(...)
+
+update_connection_status() 里面写了
+self.sheet[CONN_STATUS_CELL].value = ...
+
+这里的 self.sheet 是一个 xlwings 的 Sheet/Range 背后的 Excel COM 对象
+
+但 _poll_incoming 很可能跑在 后台轮询线程，而这个 self.sheet 多半是在 主线程 / 初始化线程 创建出来的
+
+而 xlwings 官方就明确说了：不要把 xlwings objects 传给线程；在 Windows 上这尤其重要。
+
+这句话翻成人话是什么
+
+你现在的程序大概率是这种结构：
+
+主线程打开 Excel，创建 Book / Sheet / Range / UIManager
+
+后台线程轮询 server 消息
+
+后台线程收到消息后，直接调用 ui_mgr.update_connection_status()
+
+update_connection_status() 里直接写 Excel 单元格
+
+崩了，因为 Excel 对象不是这个线程“拥有”的
+
+也就是说：
+
+不是 user-server 通信本身失败了，而是“收到消息之后想更新 Excel UI”这一步失败了。
+
+你日志里已经暴露出的关键信号
+
+你贴的报错最重要的部分不是前面的 [POLL] Error updating UI，而是：
+
+self.sheet[CONN_STATUS_CELL].value = "Connected" if connected else "Disconnected"
+
+说明当前失败点就是 轮询线程试图直接写 sheet。
+
+所以你的最大问题不是：
+
+connect 逻辑错了
+
+server 没回应
+
+Excel 没打开
+
+而是：
+
+轮询线程直接碰了 Excel COM 对象
+
+最可能的根因
+
+我按概率排序：
+
+1. UIManager 在一个线程里创建，却在另一个线程里使用
+
+比如：
+
+主线程：ui_mgr = ExcelUIManager(...)
+
+轮询线程：ui_mgr.update_connection_status(...)
+
+这是最典型的错法。
+
+2. 你把 self.sheet / self.book / Range 对象缓存起来跨线程用了
+
+即使你没显式传 sheet，只要 UIManager 内部存了这些对象，也一样算跨线程使用。
+
+3. 轮询线程没做 COM 初始化
+
+这通常会报另一个错误 CoInitialize has not been called，不是你现在这个主错误；所以这里更像是“线程错了”而不是“没初始化 COM”。
+
+你现在应该怎么理解这个 bug
+
+可以把 Excel 当成一个“只能在 UI 线程碰的 GUI 对象”。
+
+就像：
+
+Tkinter 控件不能乱在线程里改
+
+PyQt 控件一般要回主线程更新
+
+Excel COM 也一样，尤其通过 xlwings/win32com 访问时
+
+所以你目前的架构如果是：
+
+network thread -> directly update Excel
+
+那这个设计本身就危险。
+
+更稳的应该是：
+
+network thread -> 把事件塞进队列 -> Excel/UI 线程消费队列并更新 sheet
+
+最推荐的修法
+方案 A：所有 Excel 写操作都放到同一个线程
+
+这是我最推荐的。
+
+结构改成：
+
+后台线程只负责：
+
+poll server
+
+解析消息
+
+把“UI更新请求”放进 queue.Queue()
+
+Excel/UI 线程负责：
+
+定时从 queue 里拿消息
+
+调 update_connection_status
+
+写单元格
+
+也就是不要这样：
+
+# bad
+poll_thread -> ui_mgr.update_connection_status(...)
+
+而要这样：
+
+# good
+poll_thread -> ui_events.put(("connection_status", connected, user_id, username))
+main_excel_thread -> consume queue -> ui_mgr.update_connection_status(...)
+方案 B：每个线程都自己重新获取 Book/Sheet，不传 xlwings 对象
+
+xlwings 文档给的最低限度规则是：不要把 xlwings 对象传给线程。
+
+比如不要传这个：
+
+self.sheet
+self.book
+range_obj
+
+而只传这种纯数据：
+
+workbook_name
+sheet_name
+cell_address
+value
+
+然后在线程内部重新：
+
+xw.Book(book_name).sheets[sheet_name].range(cell).value = value
+
+但我要直接指出：
+对 Excel UI 这种场景，B 方案也不如 A 稳。
+
+因为即使每个线程重新 bind Excel，也仍然可能踩到 Excel 单线程 apartment 的坑。你这个项目本质是“游戏 UI”，最好还是把 Excel 当单线程 UI 处理。
+
+你这个项目里我怀疑的具体代码味道
+
+从栈看，我非常怀疑你有类似结构：
+
+class Terminal:
+    def start(self):
+        self._poll_thread = threading.Thread(target=self._poll_incoming)
+        self._poll_thread.start()
+
+    def _poll_incoming(self):
+        ...
+        self.ui_mgr.update_connection_status(...)
+
+如果是这样，bug 基本坐实了。
+
+因为 self.ui_mgr 里面大概率持有：
+
+self.book
+self.sheet
+
+这些对象通常是在 start() 前主线程构造的。
+
+一个很凝练的结论
+
+你可以先这样理解：
+
+现在不是 server 没把消息发到 user，而是消息到了以后，后台轮询线程试图直接写 Excel，结果 Excel COM 拒绝了，因为这个 Sheet 接口属于别的线程。
+
+我建议你立刻检查的几件事
+
+请直接看这几个点，不要先去怀疑网络层：
+
+UIManager 是在哪个线程创建的？
+
+_poll_incoming() 是不是单独线程？
+
+_poll_incoming() 里是不是直接调用了任何 ui_mgr.xxx()？
+
+ui_mgr 内部是不是缓存了 self.book / self.sheet / self.range？
+
+有没有任何地方把 xlwings 对象在线程间传递？
+
+只要 2 + 3 + 4 同时成立，基本就是这个问题。
+
+你下一条发给我什么最有用
+
+把这几段代码贴给我，我基本就能直接帮你定位并给改法：
+
+terminal.py 里：
+
+start() 或启动线程的地方
+
+_poll_incoming()
+
+ui_manager.py 里：
+
+__init__
+
+update_connection_status()
+
+如果有的话：
+
+你创建 UIManager 的地方
+
+任何 threading.Thread(...) 的地方
+
+顺便告诉我：
+
+你是用 xlwings 直接连一个已打开的 workbook，还是 Python 自己 xw.Book(...) 打开的？
+
+user terminal 和 Excel UI 是不是同一个 Python 进程里的两个线程？
+
+你这个问题问得是对的，因为这里关键不是表面错误信息，而是要把 通信层 和 Excel UI 线程层 分开看。只要你把上面几段代码贴出来，我可以直接告诉你：到底该改成 queue 架构，还是最小改动就能先跑通。

@@ -195,6 +195,7 @@ class ClientConnector:
             except queue.Empty:
                 await asyncio.sleep(0.05)
                 continue
+            logger.info("[CONNECTOR] Sending: %s", msg[:120])
             await ws.send(msg)
 
     async def _receive_loop(self, ws: Any) -> None:

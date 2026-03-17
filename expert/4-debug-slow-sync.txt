@@ -1,0 +1,87 @@
+Debug Report: Submit Order 间歇性无反应 / UI 延迟异常
+观察到的现象
+
+submit_order 有时可以正常触发整条链路，包括：
+
+VBA 宏触发
+
+cmd file 被 terminal 读到
+
+API 调用
+
+connector 发送
+
+server 收到并 Order accepted
+
+但也有一些时候，点击 submit_order 后看起来什么都没发生
+
+现阶段观察到一个可能的表面规律：
+
+price=100 时较容易成功
+
+price=200 时较容易失败
+
+同时 user terminal/UI 存在明显延迟：
+
+timer 大约 5 秒才跳一次
+
+但总体仍和 server 同步
+
+此外 my_orders / portfolio 区域存在 COM 报错，说明 Excel UI 刷新本身不稳定
+
+当前推理
+
+目前更值得怀疑的，不是 price=200 本身有特殊逻辑，而是以下两点：
+
+A. D25 输入值可能被 UI 刷新影响
+由于当前 UI 存在明显 lag 和 COM 错误，Excel 处于不稳定状态。
+可能发生的情况包括：
+
+你输入了 200，但某次 UI 刷新把输入区覆盖了
+
+或者你眼里看到的是 200，但宏真正执行时读到的并不是 200
+
+如果输入区与某些刷新区域有重叠，或者 UI 阻塞严重，这种现象是可能发生的。
+
+B. 看起来像“100 成功、200 失败”，其实可能只是点击时机不同
+也就是说：
+
+100 那次点击时，terminal/UI 恰好没那么卡
+
+200 那次点击时，terminal/UI 正处于阻塞、延迟或报错阶段
+
+所以表面上像是“价格导致”，本质上可能是“时机导致”。
+这个需要做多次 100 vs 200 对照，不能只靠单次印象下结论。
+
+额外异常信号
+
+timer 5 秒一跳 是一个非常不正常的信号。
+如果 server 每秒推一次 TIMER_UPDATE，但 user terminal/UI 只能 5 秒刷新一次，说明：
+
+UI 主线程 / 事件消费存在严重阻塞
+
+这会直接影响：
+
+按钮反馈时机
+
+输入值读取的稳定性
+
+对“submit 是否成功”的观察判断
+
+下一步建议
+
+做一个简单双组对照实验：分别多次测试 price=100 和 price=200
+
+在 VBA MMG_SubmitOrder 中打印/弹窗确认实际读到的 priceVal
+
+同时记录链路关键断点是否出现：
+
+MMG_SubmitOrder triggered
+
+[CMD_QUEUE] Parsed
+
+[SUBMIT] Calling api
+
+[SERVER] _handle_submit_order
+
+并行继续排查 UI 主线程阻塞和 my_orders/portfolio 刷新报错问题，因为这很可能是导致“假失败感”的根本背景问题

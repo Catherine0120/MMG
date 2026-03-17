@@ -276,7 +276,9 @@ class ExchangeServer:
             8. Broadcast TRADE to all users.
             9. event_logger.log_order(order)
         """
+        logger.info("[SERVER] _handle_submit_order: user_id=%s payload=%s", user_id, payload)
         if self.game_controller.state != GameState.RUNNING:
+            logger.info("[SERVER] SUBMIT_ORDER rejected: game not running (state=%s) user_id=%s", self.game_controller.state, user_id)
             await self._send_to_user(
                 user_id,
                 build_message(
@@ -329,6 +331,7 @@ class ExchangeServer:
 
         ok, reason = self.user_manager.validate_order(user_id, order)
         if not ok:
+            logger.info("[SERVER] Order validation FAILED: user_id=%s reason=%s", user_id, reason)
             order.status = OrderStatus.REJECTED
             await self._send_to_user(
                 user_id,
@@ -342,6 +345,7 @@ class ExchangeServer:
 
         market = self.markets[symbol]
         trades = market.submit_order(order)
+        logger.info("[SERVER] Order accepted: order_id=%s symbol=%s side=%s price=%s qty=%s trades=%d", order.order_id, symbol, side, price, quantity, len(trades))
 
         for trade in trades:
             self.user_manager.apply_trade(trade)

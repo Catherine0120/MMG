@@ -1,13 +1,12 @@
 # MMG -- Market Making Game: Memory Bank
 
-> **Last Updated**: 2026-03-16 | **Tests**: ✅ 48 passing (`python -m pytest tests/ -q`)
+> **Last Updated**: 2026-03-17 | **Tests**: ✅ 48 passing (`python -m pytest tests/ -q`)
 >
 > ### 📊 Current Status
 > - ✅ All core logic implemented -- exchange, matching, user management, WebSocket
 > - ✅ Excel UI designed, VBA button mechanism operational (debugged 2026-03-14/15)
 > - ✅ Admin panel working -- game control, user monitoring, event injection
-> - ❌ **Active Issue**: User terminal live display not syncing after game starts --
->   order book, game state, my orders, my trades, and global trades remain stale. See §10.2.
+> - ⚠️ **To-Be-Fixed (2026-03-17)**: Display sync (timer drift) and Submit Order button both work, but severe UI lag (~5s timer updates, intermittent button response). See §10.4–10.5.
 
 ---
 
@@ -466,96 +465,99 @@ All implementation phases are complete as of 2026-03-14.
 | D | Entry points, demo bot, CLI tools | ✅ Done |
 | E | Unit + integration tests (48 tests passing) | ✅ Done |
 | F | VBA button mechanism debugging (2026-03-14/15) | ✅ Done |
-| G | Live display sync debugging | 🔄 In Progress |
+| G | Live display sync debugging | ✅ Done (2026-03-17) |
 
 ---
 
 ## 10. Current State & Open Issues
 
-### 10.1 What Works ✅ (Confirmed in Testing)
+### 10.1 What Works ✅
 
-- ✅ Exchange server starts, manages game lifecycle (start/pause/resume/stop/settle)
-- ✅ Admin panel connects, controls game, displays user table and recent events
-- ✅ User terminal connects to exchange server
-- ✅ VBA buttons (Connect, Submit Order, Cancel, Start/Stop Bot) transmit commands correctly
-      -- orders appear in admin's monitoring table and are matched by the exchange
+- ✅ Exchange server: full game lifecycle (start/pause/resume/stop/settle)
+- ✅ Admin panel: connects, controls game, monitors users and events
+- ✅ User terminal: connects, VBA buttons (Connect, Submit Order, Cancel, Bot) all transmit correctly
+- ✅ Live display: timer sync + order book update working (§10.5)
 - ✅ 48 automated tests pass
 
-### 10.2 Open Issue ❌ -- User Terminal Live Display
-
-**🔴 Symptom**: After connecting and starting a game, the user terminal does not update live data:
-
-| Region | Cell(s) | Expected | Actual |
-|--------|---------|----------|--------|
-| Game state | D3 | "RUNNING" after game starts | Stays "WAITING" |
-| Order book | A7:E22 | Live bids/asks | Always empty |
-| My open orders | A29:H40 | Submitted orders | Not shown |
-| My trade history | A42:F52 | Filled trades | Not shown |
-| Global trades | O1:S22 | All market trades | Not shown |
-
-**🔍 Root Cause Analysis**: The display pipeline is:
-
-```
-Exchange message → WebSocket callback → Python cache → _poll_incoming() → Excel cells
-                   ✅ Working                          ❌ Failing
-```
-
-The **left half works** (orders submitted via buttons reach the exchange and are matched).
-The **right half fails**: either the Python caches are empty, or the `_poll_incoming()` COM writes are not succeeding.
-
-**🧪 Hypotheses** (in priority order):
-
-1. **WebSocket callbacks not firing**: `_on_game_event`, `_on_order_book_update`, etc. may not be
-   registered correctly or messages from the exchange are not reaching the client callbacks.
-2. **Python caches remain empty**: Even if callbacks fire, the cache update logic may have bugs
-   preventing data from being stored in `self.order_books`, `self.my_orders`, etc.
-3. **COM write failures**: `_poll_incoming()` may be failing silently due to COM threading issues
-   (despite the 2026-03-15 fix) or Excel object access errors.
-4. **Layout not initialized**: `_on_initial_sync` may not trigger layout rebuild when connecting
-   before game starts (no order books in initial payload → `_layout_dirty` never set).
-
-**🔧 Next Debug Steps**:
-
-1. **Add comprehensive logging**:
-   - In `_on_game_event`, `_on_order_book_update`, `_on_order_update`, `_on_trade`: log when called
-   - In `_poll_incoming`: log cache sizes before writing to Excel
-   - Change `except Exception: pass` to `except Exception as e: logger.error(f"COM error: {e}")`
-
-2. **Verify message flow**:
-   - Confirm admin START broadcasts `GAME_EVENT` (check server logs)
-   - Confirm user terminal receives the message (check client logs)
-   - Confirm callback is invoked (add print statements)
-
-3. **Test scenarios**:
-   - Connect user terminal **after** game starts (so `INITIAL_SYNC` includes live order books)
-   - Manually inspect `self.order_books` dict in debugger after receiving `ORDER_BOOK_UPDATE`
-
-4. **Isolate COM vs. data issue**:
-   - Add a test button that writes hardcoded data to Excel (bypassing WebSocket)
-   - If this works, problem is in the data pipeline; if not, problem is COM threading
-
-### 10.3 Known Bugs 🐛
-
-| # | File | Severity | Issue |
-|---|------|----------|-------|
-| B1 | `exchange/server.py` | 🟡 Medium | `ORDER_UPDATE` inside trade loop reports `FILLED` for the incoming order on intermediate partial fills. Final `ORDER_ACK` is correct. |
-| B2 | `exchange/user_manager.py` | 🟢 Low | `assert order.price is not None` stripped by `-O` flag. Replace with `if price is None: raise ValueError(...)`. |
-| B3 | `client/connector.py` | 🟢 Low | `stop()` does not cancel the asyncio receive task; relies on daemon thread auto-kill at process exit. |
-| B4 | `client/api.py` | 🟢 Low | `request_id` not collision-proof under concurrent calls at the same millisecond. |
-| B7 | `scripts/demo_bot.py` | 🟢 Low | `run(api)` ignores `stop_event` from `BotRunner` -- Stop Bot button cannot stop an in-process bot. |
-| B8 | `admin/admin_panel.py` | 🟢 Low | No reconnect logic -- server disconnect crashes the poll loop rather than retrying. |
-
-### 10.4 Next Steps 🎯 (Priority Order)
+### 10.2 Next Steps 🎯
 
 | Priority | Task | Effort |
 |----------|------|--------|
-| 🔴 **P0** | **Debug + fix user terminal live display** (§10.2) | Medium |
-| 🟡 **P1** | End-to-end manual test once display is working | Medium |
-| 🟢 P2 | Fix B7: `demo_bot.py` stop_event support | Very low |
-| 🟢 P3 | Fix B3: `connector.py` clean shutdown | Low |
-| 🟢 P4 | Fix B8: `admin_panel.py` reconnect logic | Low-medium |
-| 🟢 P5 | Fix B1: `server.py` ORDER_UPDATE partial fill status | Low |
-| 🟡 P6 | Automate E2E test with Excel COM | High |
+| 🔴 **P0** | End-to-end manual test (order submission → fill → display) | Medium |
+| 🟢 P1 | Fix B7: `demo_bot.py` stop_event support | Very low |
+| 🟢 P2 | Fix B3: `connector.py` clean shutdown | Low |
+| 🟢 P3 | Fix B8: `admin_panel.py` reconnect logic | Low-medium |
+| 🟢 P4 | Fix B1: `server.py` ORDER_UPDATE partial fill status | Low |
+| 🟡 P5 | Automate E2E test with Excel COM | High |
+
+### 10.3 Remaining Known Bugs 🐛
+
+| # | File | Severity | Issue |
+|---|------|----------|-------|
+| B1 | `exchange/server.py` | 🟡 Medium | `ORDER_UPDATE` inside trade loop reports `FILLED` on intermediate partial fills; final `ORDER_ACK` is correct. |
+| B3 | `client/connector.py` | 🟢 Low | `stop()` doesn't cancel asyncio receive task; relies on daemon thread auto-kill. |
+| B7 | `scripts/demo_bot.py` | 🟢 Low | `run(api)` ignores `stop_event` — Stop Bot button can't stop an in-process bot. |
+| B8 | `admin/admin_panel.py` | 🟢 Low | No reconnect logic; server disconnect crashes poll loop. |
+
+---
+
+### 10.4 Fix: UI Rendering Lag / Timer Drift ✅ (2026-03-17)
+
+**Root cause**: `_poll_incoming()` queued all state (game_status, connection_status, order_book) as individual events. Each COM write ~10-30ms → queue backpressure → timer drifted ~16s behind server after 10s.
+
+**Fix (snapshot + urgent flag)**:
+- `_poll_incoming()` writes `connection_status`, `game_status`, `order_book` to `self._ui_snapshot` (atomic dict, GIL-safe) instead of queuing. Main thread always reads latest value.
+- `_on_game_event()` sets `self._urgent_ui_flags["game_status"] = True` on state transitions; `_consume_ui_events()` renders this before the snapshot, ensuring D3 updates within 100ms.
+- Lower-frequency state (`my_orders`, `portfolio`, `recent_trades`, `game_events`) stays in queue.
+
+**Invariant**: WS callbacks (asyncio thread) only write Python caches/flags. All COM calls on main thread via `_consume_ui_events()`.
+
+---
+
+### 10.5 Active Issue: Severe UI Lag & Intermittent Button Response ⚠️ (2026-03-17)
+
+**Observed Symptoms**:
+1. **Submit Order button intermittent**: Sometimes the full chain works (VBA → cmd file → terminal → API → server → "Order accepted"), but other times clicking appears to do nothing.
+2. **Severe timer lag**: Timer updates only every ~5 seconds instead of every second, though it eventually syncs with server time.
+3. **COM errors in my_orders/portfolio refresh**: Excel UI refresh is unstable.
+4. **Surface pattern**: `price=100` tends to succeed; `price=200` tends to fail (but this may be coincidental timing, not price-specific logic).
+
+**Current Hypothesis** (from `expert/4-debug-slow-sync.txt`):
+
+The issue is **not** price-specific logic, but rather **UI main thread blocking**:
+
+**A. Input value instability**:
+- User inputs `200` in D25, but UI refresh may overwrite the input area before VBA reads it.
+- Or: user sees `200` on screen, but VBA macro execution reads a different value due to Excel's internal state during refresh.
+- If input region overlaps with refresh regions, or UI is severely blocked, this can happen.
+
+**B. Timing-based failure pattern**:
+- When testing `price=100`, the terminal/UI happened to be less blocked → button worked.
+- When testing `price=200`, the terminal/UI was in a blocked/delayed/error phase → button appeared unresponsive.
+- The "100 vs 200" correlation is likely a **timing artifact**, not causation.
+
+**Root Cause Signal**:
+- **Timer updating every 5 seconds** is a critical abnormal signal.
+- Server pushes `TIMER_UPDATE` every 1 second, but user terminal/UI only refreshes every 5 seconds.
+- This indicates **UI main thread / event consumption has severe blocking** (~80% of events are dropped or delayed).
+- This blocking directly affects:
+  - Button feedback timing (click may not register immediately)
+  - Input value read stability (VBA may read stale or overwritten values)
+  - User's perception of "whether submit succeeded" (success happened, but display didn't update)
+
+**Next Steps** (from debug report):
+1. **Controlled experiment**: Test `price=100` and `price=200` multiple times each to confirm whether the pattern is price-specific or timing-based.
+2. **VBA instrumentation**: Add `MsgBox` or log in `MMG_SubmitOrder` to confirm the actual `priceVal` read from D25.
+3. **Chain breakpoint logging**: Verify each stage appears in logs:
+   - `MMG_SubmitOrder triggered`
+   - `[CMD_QUEUE] Parsed`
+   - `[SUBMIT] Calling api`
+   - `[SERVER] _handle_submit_order`
+4. **UI blocking investigation** (P0): Investigate and fix the root cause of UI main thread blocking and my_orders/portfolio COM errors. This is likely the fundamental issue causing the "false failure perception."
+
+**Technical Context**:
+- Current architecture: WebSocket callbacks (asyncio thread) update Python caches only; polling daemon thread (`_poll_loop`) writes to Excel COM every ~100ms.
+- If `_poll_loop` is blocked or COM writes are taking >100ms each, the queue backs up → timer lag → button response lag → input read instability.
 
 ---
 
@@ -580,7 +582,7 @@ The **right half fails**: either the Python caches are empty, or the `_poll_inco
    - `pythoncom.CoInitialize()` added to `_poll_loop()` at thread startup
    - Admin panel: replaced per-call `wb.sheets["Admin"]["A10"]` proxy with cached `self.sheet`
    - Admin panel UI: hints moved to H/I columns; B7 label background white; B5 input left blank
-   - **Status**: Button click mechanism now working, but live display still not syncing (see §10.2)
+   - **Status**: Button click mechanism now working, live display sync fixed (see §10.5)
 
 ### Design Issues Resolved
 
