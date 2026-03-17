@@ -86,8 +86,11 @@
 - Debug logging framework
 
 **Estimated Plans:** 2
-- Document threading model and display architecture
-- Add inline comments and refactor for clarity
+
+Plans:
+- [ ] 03-01-PLAN.md — Fix Phase 2 regression and complete manual testing
+- [ ] 03-02-PLAN.md — Document threading model and COM write patterns
+- [ ] 03-03-PLAN.md — Add inline comments and debug logging
 
 **Dependencies:** Phase 2 (fix complete)
 
