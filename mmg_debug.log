@@ -1,0 +1,2064 @@
+2026-03-16 21:03:56,287 - matplotlib - DEBUG - matplotlib data path: C:\Users\cathe\AppData\Local\Programs\Python\Python313\Lib\site-packages\matplotlib\mpl-data
+2026-03-16 21:03:56,295 - matplotlib - DEBUG - CONFIGDIR=C:\Users\cathe\.matplotlib
+2026-03-16 21:03:56,296 - matplotlib - DEBUG - interactive is False
+2026-03-16 21:03:56,296 - matplotlib - DEBUG - platform is win32
+2026-03-16 21:03:56,316 - matplotlib - DEBUG - CACHEDIR=C:\Users\cathe\.matplotlib
+2026-03-16 21:03:56,318 - matplotlib.font_manager - DEBUG - Using fontManager instance from C:\Users\cathe\.matplotlib\fontlist-v390.json
+2026-03-16 21:03:56,823 - asyncio - DEBUG - Using proactor: IocpProactor
+2026-03-16 21:03:56,852 - mmg.ui - INFO - Enabled AccessVBOM for Office 16.0
+2026-03-16 21:03:59,984 - mmg.ui - INFO - VBA module 'MMGMacros' injected (cmd_dir='D:\\Desktop\\Catherine\\6 Princeton University\\Quant Lab\\MMG\\__mmg_cmds_Alice').
+2026-03-16 21:04:02,188 - mmg.terminal - INFO - Workbook saved as D:\Desktop\Catherine\6 Princeton University\Quant Lab\MMG\mmg_terminal_Alice.xlsm
+2026-03-16 21:04:02,195 - mmg.terminal - INFO - Command queue directory: D:\Desktop\Catherine\6 Princeton University\Quant Lab\MMG\__mmg_cmds_Alice
+2026-03-16 21:04:02,196 - asyncio - DEBUG - Using proactor: IocpProactor
+2026-03-16 21:04:02,197 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,212 - websockets.client - DEBUG - = connection is CONNECTING
+2026-03-16 21:04:02,212 - websockets.client - DEBUG - > GET / HTTP/1.1
+2026-03-16 21:04:02,213 - websockets.client - DEBUG - > Host: localhost:8765
+2026-03-16 21:04:02,213 - websockets.client - DEBUG - > Upgrade: websocket
+2026-03-16 21:04:02,213 - websockets.client - DEBUG - > Connection: Upgrade
+2026-03-16 21:04:02,213 - websockets.client - DEBUG - > Sec-WebSocket-Key: 3xibxx97lOcmv3LTdgugBg==
+2026-03-16 21:04:02,213 - websockets.client - DEBUG - > Sec-WebSocket-Version: 13
+2026-03-16 21:04:02,213 - websockets.client - DEBUG - > Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits
+2026-03-16 21:04:02,213 - websockets.client - DEBUG - > User-Agent: Python/3.13 websockets/16.0
+2026-03-16 21:04:02,215 - websockets.client - DEBUG - < HTTP/1.1 101 Switching Protocols
+2026-03-16 21:04:02,216 - websockets.client - DEBUG - < Date: Tue, 17 Mar 2026 01:04:02 GMT
+2026-03-16 21:04:02,216 - websockets.client - DEBUG - < Upgrade: websocket
+2026-03-16 21:04:02,216 - websockets.client - DEBUG - < Connection: Upgrade
+2026-03-16 21:04:02,216 - websockets.client - DEBUG - < Sec-WebSocket-Accept: Yoh+ZQSU1GDrP7+IyPiZno5CU1c=
+2026-03-16 21:04:02,216 - websockets.client - DEBUG - < Sec-WebSocket-Extensions: permessage-deflate; server_max_window_bits=12; client_max_window_bits=12
+2026-03-16 21:04:02,216 - websockets.client - DEBUG - < Server: Python/3.13 websockets/16.0
+2026-03-16 21:04:02,216 - websockets.client - DEBUG - = connection is OPEN
+2026-03-16 21:04:02,216 - websockets.client - DEBUG - > TEXT '{"type": "CONNECT", "payload": {"username": "Al...35, "request_id": null}' [106 bytes]
+2026-03-16 21:04:02,218 - websockets.client - DEBUG - < TEXT '{"type": "CONNECT_ACK", "payload": {"status": "...74, "request_id": null}' [632 bytes]
+2026-03-16 21:04:02,218 - websockets.client - DEBUG - < TEXT '{"type": "INITIAL_SYNC", "payload": {"order_boo...34, "request_id": null}' [1295 bytes]
+2026-03-16 21:04:02,218 - mmg.client - DEBUG - [CONNECTOR] Received message: type=INITIAL_SYNC, size=1295 bytes
+2026-03-16 21:04:02,219 - mmg.client - INFO - [CONNECTOR] Received: INITIAL_SYNC
+2026-03-16 21:04:02,219 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=2 after put
+2026-03-16 21:04:02,247 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=2 before get
+2026-03-16 21:04:02,248 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:02,248 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,248 - mmg.client - INFO - [API] Routing CONNECT_ACK to 0 callbacks
+2026-03-16 21:04:02,249 - mmg.client - INFO - [API] Routing INITIAL_SYNC to 1 callbacks
+2026-03-16 21:04:02,250 - mmg.terminal - INFO - [TERMINAL] _on_initial_sync called: game_state=WAITING, remaining=300.0
+2026-03-16 21:04:02,250 - mmg.terminal - INFO - [TERMINAL] After _on_initial_sync: self.game_state=WAITING, self.remaining_seconds=300.0
+2026-03-16 21:04:02,301 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,342 - mmg.terminal - INFO - [TERMINAL] _on_initial_sync called: game_state=WAITING, remaining=300.0
+2026-03-16 21:04:02,342 - mmg.terminal - INFO - [TERMINAL] After _on_initial_sync: self.game_state=WAITING, self.remaining_seconds=300.0
+2026-03-16 21:04:02,343 - mmg.terminal - INFO - [POLL] COM initialized on polling thread
+2026-03-16 21:04:02,351 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,402 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,402 - mmg.terminal - INFO - [POLL] Thread-local xlwings objects created successfully
+2026-03-16 21:04:02,402 - mmg.terminal - INFO - [POLL] Running startup self-test: attempting first COM write
+2026-03-16 21:04:02,403 - mmg.terminal - CRITICAL - [POLL] Startup self-test FAILED: First COM write failed: UIManager.update_connection_status() missing 2 required positional arguments: 'user_id' and 'username'
+Traceback (most recent call last):
+  File "D:\Desktop\Catherine\6 Princeton University\Quant Lab\MMG\excel_ui\terminal.py", line 278, in _poll_loop
+    thread_ui_manager.update_connection_status("TESTING")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: UIManager.update_connection_status() missing 2 required positional arguments: 'user_id' and 'username'
+2026-03-16 21:04:02,453 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,503 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,554 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,604 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,655 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,706 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,758 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,809 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,859 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,910 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:02,961 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,011 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,062 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,113 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,167 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,217 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,268 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,319 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,369 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,420 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,470 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,520 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,571 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,622 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,673 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,724 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,775 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,826 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,876 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,927 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:03,977 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,028 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,078 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,129 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,179 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,230 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,281 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,332 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,382 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,433 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,484 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,534 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,585 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,635 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,686 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,736 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,787 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,838 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,888 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,939 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:04,989 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,040 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,090 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,141 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,192 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,243 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,293 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,344 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,395 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,445 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,496 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,546 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,597 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,647 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,698 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,749 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,799 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,850 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,900 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:05,951 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,001 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,052 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,103 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,154 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,205 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,256 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,306 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,357 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,408 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,458 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,509 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,559 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,610 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,661 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,711 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,762 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,813 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,864 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,914 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:06,965 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,016 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,066 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,117 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,168 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,218 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,269 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,319 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,370 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,420 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,471 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,521 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,572 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,623 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,673 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,724 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,775 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,825 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,876 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,926 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:07,977 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,028 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,079 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,129 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,180 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,231 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,282 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,332 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,382 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,433 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,484 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,534 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,585 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,636 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,686 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,737 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,788 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,838 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,889 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,939 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:08,990 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,040 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,091 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,142 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,193 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,244 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,295 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,350 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,401 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,452 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,502 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,553 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,603 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,654 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,705 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,755 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,806 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,857 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,907 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:09,958 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,009 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,059 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,109 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,160 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,211 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,261 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,312 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,362 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,413 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,463 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,514 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,564 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,615 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,666 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,716 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,769 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,820 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,870 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,921 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:10,972 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,022 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,072 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,123 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,173 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,224 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,274 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,324 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,375 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,426 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,477 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,527 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,579 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,629 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,638 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...77, "request_id": null}' [184 bytes]
+2026-03-16 21:04:11,638 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:04:11,639 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:11,639 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:11,639 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...16, "request_id": null}' [182 bytes]
+2026-03-16 21:04:11,639 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=182 bytes
+2026-03-16 21:04:11,639 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:11,640 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=2 after put
+2026-03-16 21:04:11,680 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=2 before get
+2026-03-16 21:04:11,680 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:11,681 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,681 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:11,681 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=GAME_START
+2026-03-16 21:04:11,681 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'GAME_START', 'message': 'Game started', 'remaining_seconds': 299.99996185302734}
+2026-03-16 21:04:11,682 - mmg.terminal - INFO - [TERMINAL] event_type=GAME_START, current game_state=WAITING
+2026-03-16 21:04:11,682 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:11,682 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 299.99996185302734
+2026-03-16 21:04:11,682 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:11,683 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:11,683 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 299.999858379364}
+2026-03-16 21:04:11,683 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:11,683 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:11,683 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 299.999858379364
+2026-03-16 21:04:11,734 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,784 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,835 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,886 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,937 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:11,987 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,038 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,089 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,139 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,191 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,242 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,292 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,343 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,394 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,445 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,495 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,546 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,597 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,641 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...42, "request_id": null}' [185 bytes]
+2026-03-16 21:04:12,641 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:12,641 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:12,645 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:12,647 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:12,647 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,647 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:12,649 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:12,649 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 298.9978573322296}
+2026-03-16 21:04:12,652 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:12,653 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:12,654 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 298.9978573322296
+2026-03-16 21:04:12,704 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,755 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,805 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,856 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,907 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:12,958 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,008 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,059 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,110 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,169 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,220 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,270 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,321 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,371 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,422 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,472 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,523 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,574 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,625 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,661 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...16, "request_id": null}' [185 bytes]
+2026-03-16 21:04:13,661 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:13,661 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:13,662 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:13,676 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:13,676 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,676 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:13,676 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:13,676 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 297.9772641658783}
+2026-03-16 21:04:13,676 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:13,676 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:13,677 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 297.9772641658783
+2026-03-16 21:04:13,728 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,778 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,829 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,880 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,930 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:13,981 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,032 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,082 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,133 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,183 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,234 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,285 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,336 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,386 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,437 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,488 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,539 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,589 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,641 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,671 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...09, "request_id": null}' [184 bytes]
+2026-03-16 21:04:14,672 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:04:14,672 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:14,672 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:14,692 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:14,692 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,692 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:14,692 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:14,692 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 296.96708703041077}
+2026-03-16 21:04:14,693 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:14,693 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:14,694 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 296.96708703041077
+2026-03-16 21:04:14,744 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,795 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,845 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,896 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,947 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:14,997 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,048 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,098 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,149 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,199 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,250 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,300 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,351 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,402 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,452 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,502 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,553 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,603 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,654 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,675 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...31, "request_id": null}' [184 bytes]
+2026-03-16 21:04:15,675 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:04:15,675 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:15,676 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:15,705 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:15,705 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,705 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:15,705 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:15,705 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 295.9636936187744}
+2026-03-16 21:04:15,705 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:15,706 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:15,706 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 295.9636936187744
+2026-03-16 21:04:15,757 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,807 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,857 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,908 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:15,958 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,009 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,060 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,111 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,161 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,212 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,262 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,313 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,363 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,414 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,464 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,514 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,565 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,615 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,666 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,691 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...93, "request_id": null}' [186 bytes]
+2026-03-16 21:04:16,691 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:04:16,691 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:16,691 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:16,717 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:16,717 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,717 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:16,717 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:16,718 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 294.94750571250916}
+2026-03-16 21:04:16,718 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:16,718 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:16,719 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 294.94750571250916
+2026-03-16 21:04:16,770 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,820 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,870 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,921 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:16,972 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,023 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,074 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,125 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,175 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,226 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,276 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,327 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,377 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,428 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,479 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,529 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,580 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,630 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,681 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,692 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...72, "request_id": null}' [185 bytes]
+2026-03-16 21:04:17,692 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:17,692 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:17,692 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:17,731 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:17,732 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,732 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:17,732 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:17,732 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 293.94655323028564}
+2026-03-16 21:04:17,733 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:17,733 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:17,733 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 293.94655323028564
+2026-03-16 21:04:17,784 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,834 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,884 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,935 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:17,986 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,036 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,087 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,137 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,188 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,238 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,289 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,340 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,391 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,442 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,492 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,543 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,594 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,644 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,695 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,708 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...14, "request_id": null}' [185 bytes]
+2026-03-16 21:04:18,708 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:18,708 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:18,709 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:18,745 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:18,746 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,746 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:18,746 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:18,746 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 292.9303238391876}
+2026-03-16 21:04:18,747 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:18,747 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:18,748 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 292.9303238391876
+2026-03-16 21:04:18,798 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,849 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,899 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:18,950 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,002 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,053 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,103 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,154 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,204 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,255 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,305 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,356 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,407 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,458 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,509 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,559 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,610 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,660 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,711 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,724 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...14, "request_id": null}' [185 bytes]
+2026-03-16 21:04:19,725 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:19,725 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:19,725 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:19,762 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:19,762 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,762 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:19,763 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:19,763 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 291.9142379760742}
+2026-03-16 21:04:19,763 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:19,764 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:19,764 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 291.9142379760742
+2026-03-16 21:04:19,814 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,865 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,915 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:19,966 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,017 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,067 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,118 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,168 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,219 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,270 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,321 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,372 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,422 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,473 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,523 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,574 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,624 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,675 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,725 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,741 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...87, "request_id": null}' [185 bytes]
+2026-03-16 21:04:20,741 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:20,741 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:20,742 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:20,776 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:20,776 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,776 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:20,777 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:20,777 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 290.8977632522583}
+2026-03-16 21:04:20,777 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:20,777 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:20,777 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 290.8977632522583
+2026-03-16 21:04:20,828 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,881 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,932 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:20,982 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,033 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,083 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,134 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,185 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,235 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,286 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,337 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,387 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,438 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,489 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,539 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,590 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,641 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,692 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,743 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,751 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...78, "request_id": null}' [186 bytes]
+2026-03-16 21:04:21,751 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:04:21,751 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:21,751 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:21,794 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:21,794 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,794 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:21,794 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:21,794 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 289.88769817352295}
+2026-03-16 21:04:21,795 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:21,795 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:21,795 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 289.88769817352295
+2026-03-16 21:04:21,846 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,897 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,947 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:21,998 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,049 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,099 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,150 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,201 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,225 - websockets.client - DEBUG - > PING 9b ad 12 44 [binary, 4 bytes]
+2026-03-16 21:04:22,225 - websockets.client - DEBUG - % sent keepalive ping
+2026-03-16 21:04:22,226 - websockets.client - DEBUG - < PONG 9b ad 12 44 [binary, 4 bytes]
+2026-03-16 21:04:22,226 - websockets.client - DEBUG - % received keepalive pong
+2026-03-16 21:04:22,251 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,302 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,353 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,403 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,454 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,504 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,555 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,605 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,656 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,707 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,758 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...67, "request_id": null}' [185 bytes]
+2026-03-16 21:04:22,758 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,758 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:22,759 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:22,759 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:22,809 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:22,809 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,810 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:22,810 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:22,810 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 288.8807895183563}
+2026-03-16 21:04:22,811 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:22,811 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:22,811 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 288.8807895183563
+2026-03-16 21:04:22,862 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,912 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:22,963 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,013 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,063 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,114 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,165 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,215 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,266 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,316 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,367 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,417 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,468 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,518 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,569 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,619 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,670 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,721 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,759 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...54, "request_id": null}' [183 bytes]
+2026-03-16 21:04:23,759 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=183 bytes
+2026-03-16 21:04:23,760 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:23,760 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:23,771 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:23,772 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,772 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:23,772 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:23,772 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 287.878867149353}
+2026-03-16 21:04:23,773 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:23,773 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:23,774 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 287.878867149353
+2026-03-16 21:04:23,825 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,876 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,926 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:23,977 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,032 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,082 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,133 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,183 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,233 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,285 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,335 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,385 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,436 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,486 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,537 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,588 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,639 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,689 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,740 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,770 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...31, "request_id": null}' [186 bytes]
+2026-03-16 21:04:24,770 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:04:24,770 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:24,770 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:24,791 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:24,791 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,791 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:24,792 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:24,792 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 286.86850237846375}
+2026-03-16 21:04:24,792 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:24,793 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:24,793 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 286.86850237846375
+2026-03-16 21:04:24,844 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,895 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,945 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:24,996 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,047 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,097 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,148 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,199 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,249 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,300 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,351 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,402 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,452 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,502 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,553 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,603 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,654 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,705 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,755 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,774 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...72, "request_id": null}' [184 bytes]
+2026-03-16 21:04:25,774 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:04:25,774 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:25,775 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:25,807 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:25,807 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,808 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:25,808 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:25,808 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 285.8643524646759}
+2026-03-16 21:04:25,809 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:25,809 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:25,809 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 285.8643524646759
+2026-03-16 21:04:25,860 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,911 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:25,961 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,011 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,062 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,113 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,164 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,214 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,265 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,315 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,366 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,416 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,467 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,517 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,568 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,619 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,669 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,720 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,771 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,791 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...68, "request_id": null}' [185 bytes]
+2026-03-16 21:04:26,791 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:26,791 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:26,792 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:26,821 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:26,821 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,821 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:26,822 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:26,822 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 284.84755659103394}
+2026-03-16 21:04:26,822 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:26,822 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:26,823 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 284.84755659103394
+2026-03-16 21:04:26,873 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,924 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:26,975 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,025 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,076 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,126 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,177 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,228 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,278 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,329 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,380 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,431 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,481 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,532 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,583 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,633 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,684 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,734 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,785 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,806 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...28, "request_id": null}' [184 bytes]
+2026-03-16 21:04:27,806 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:04:27,806 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:27,807 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:27,835 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:27,835 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,835 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:27,836 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:27,836 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 283.8320963382721}
+2026-03-16 21:04:27,836 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:27,836 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:27,836 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 283.8320963382721
+2026-03-16 21:04:27,887 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,937 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:27,988 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,039 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,090 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,141 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,192 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,243 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,294 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,344 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,395 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,446 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,496 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,547 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,597 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,648 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,698 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,749 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,800 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,807 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...95, "request_id": null}' [184 bytes]
+2026-03-16 21:04:28,807 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:04:28,807 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:28,808 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:28,850 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:28,851 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,851 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:28,851 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:28,851 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 282.8308277130127}
+2026-03-16 21:04:28,852 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:28,852 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:28,852 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 282.8308277130127
+2026-03-16 21:04:28,903 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:28,953 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,004 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,054 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,105 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,156 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,207 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,258 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,309 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,360 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,410 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,461 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,512 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,563 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,613 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,664 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,714 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,765 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,809 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...96, "request_id": null}' [185 bytes]
+2026-03-16 21:04:29,809 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:29,809 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:29,809 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:29,816 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:29,816 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,816 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:29,816 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:29,816 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 281.8295156955719}
+2026-03-16 21:04:29,817 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:29,817 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:29,818 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 281.8295156955719
+2026-03-16 21:04:29,868 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,919 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:29,970 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,020 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,070 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,121 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,172 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,222 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,273 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,323 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,375 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,427 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,478 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,528 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,579 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,630 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,681 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,731 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,782 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,819 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...63, "request_id": null}' [185 bytes]
+2026-03-16 21:04:30,820 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:30,820 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:30,820 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:30,832 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:30,832 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,833 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:30,833 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:30,833 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 280.8189597129822}
+2026-03-16 21:04:30,833 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:30,834 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:30,834 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 280.8189597129822
+2026-03-16 21:04:30,885 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,936 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:30,987 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,038 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,088 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,139 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,189 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,240 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,291 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,341 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,392 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,443 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,493 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,544 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,595 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,645 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,696 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,747 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,797 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,825 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...26, "request_id": null}' [185 bytes]
+2026-03-16 21:04:31,825 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:31,825 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:31,826 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:31,847 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:31,848 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,848 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:31,848 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:31,849 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 279.8136508464813}
+2026-03-16 21:04:31,849 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:31,850 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:31,850 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 279.8136508464813
+2026-03-16 21:04:31,901 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:31,951 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,002 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,052 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,103 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,154 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,204 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,230 - websockets.client - DEBUG - < PING 97 1d 34 8f [binary, 4 bytes]
+2026-03-16 21:04:32,230 - websockets.client - DEBUG - > PONG 97 1d 34 8f [binary, 4 bytes]
+2026-03-16 21:04:32,255 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,306 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,356 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,407 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,458 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,508 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,559 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,609 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,660 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,711 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,762 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,812 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,840 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...52, "request_id": null}' [185 bytes]
+2026-03-16 21:04:32,840 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:32,840 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:32,841 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:32,863 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:32,863 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,863 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:32,863 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:32,864 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 278.7983293533325}
+2026-03-16 21:04:32,864 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:32,864 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:32,864 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 278.7983293533325
+2026-03-16 21:04:32,915 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:32,966 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,016 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,067 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,117 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,168 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,219 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,269 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,320 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,371 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,421 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,472 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,523 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,574 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,624 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,675 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,726 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,776 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,827 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,841 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...36, "request_id": null}' [186 bytes]
+2026-03-16 21:04:33,841 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:04:33,841 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:33,842 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:33,877 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:33,878 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,878 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:33,878 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:33,878 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 277.79707074165344}
+2026-03-16 21:04:33,878 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:33,879 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:33,879 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 277.79707074165344
+2026-03-16 21:04:33,930 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:33,980 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,031 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,081 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,132 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,182 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,233 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,284 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,334 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,385 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,435 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,486 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,537 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,587 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,638 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,688 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,739 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,791 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,842 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,858 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...46, "request_id": null}' [185 bytes]
+2026-03-16 21:04:34,858 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:34,858 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:34,859 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:34,893 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:34,893 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,893 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:34,894 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:34,894 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 276.7803568840027}
+2026-03-16 21:04:34,895 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:34,895 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:34,895 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 276.7803568840027
+2026-03-16 21:04:34,946 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:34,997 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,047 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,098 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,148 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,199 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,250 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,300 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,350 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,401 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,451 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,502 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,552 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,603 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,653 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,704 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,754 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,805 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,855 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,859 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...57, "request_id": null}' [185 bytes]
+2026-03-16 21:04:35,859 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:35,859 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:35,859 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:35,900 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...82, "request_id": null}' [140 bytes]
+2026-03-16 21:04:35,900 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=140 bytes
+2026-03-16 21:04:35,900 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:35,901 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=2 after put
+2026-03-16 21:04:35,906 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=2 before get
+2026-03-16 21:04:35,906 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:35,906 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:35,906 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:35,906 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:35,906 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 275.7798764705658}
+2026-03-16 21:04:35,906 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:35,907 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:35,907 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 275.7798764705658
+2026-03-16 21:04:35,907 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:35,908 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=GAME_PAUSE
+2026-03-16 21:04:35,908 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'GAME_PAUSE', 'message': 'Game paused'}
+2026-03-16 21:04:35,908 - mmg.terminal - INFO - [TERMINAL] event_type=GAME_PAUSE, current game_state=RUNNING
+2026-03-16 21:04:35,908 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: PAUSED
+2026-03-16 21:04:35,959 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,010 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,060 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,111 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,162 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,213 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,263 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,314 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,364 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,415 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,466 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,517 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,568 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,618 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,669 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,720 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,770 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,821 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,872 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,923 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:36,974 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,024 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,075 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,125 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,176 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,227 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,277 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,328 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,379 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,429 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,481 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,531 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,582 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,633 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,684 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,734 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,784 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,835 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,886 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,937 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:37,989 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,040 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,090 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,141 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,191 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,242 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,293 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,344 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,394 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,445 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,496 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,547 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,597 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,648 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,699 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,749 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,800 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,851 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,901 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:38,952 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,003 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,053 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,104 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,154 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,205 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,255 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,306 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,357 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,407 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,458 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,509 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,559 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,610 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,660 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,711 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,761 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,812 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,863 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,913 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:39,964 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,015 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,065 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,116 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,166 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,217 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,267 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,319 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,370 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,421 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,471 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,522 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,573 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,624 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,674 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,725 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,776 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,827 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,878 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,928 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:40,979 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,030 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,080 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,131 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,181 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,232 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,283 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,333 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,384 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,434 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,485 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,536 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,586 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,637 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,688 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,738 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,789 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,839 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,890 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,941 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:41,992 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,043 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,093 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,144 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,194 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,234 - websockets.client - DEBUG - > PING fd 96 0e 56 [binary, 4 bytes]
+2026-03-16 21:04:42,234 - websockets.client - DEBUG - % sent keepalive ping
+2026-03-16 21:04:42,235 - websockets.client - DEBUG - < PONG fd 96 0e 56 [binary, 4 bytes]
+2026-03-16 21:04:42,235 - websockets.client - DEBUG - % received keepalive pong
+2026-03-16 21:04:42,244 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,295 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,345 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,396 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,447 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,498 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,548 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,599 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,649 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,701 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,752 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,802 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,853 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,904 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:42,955 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,005 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,056 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,106 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,157 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,207 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,258 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,308 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,359 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,409 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,460 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,510 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,561 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,612 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,673 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,725 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,775 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,826 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,876 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,928 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:43,979 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,029 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,080 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,132 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,182 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,233 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,283 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,334 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,386 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,437 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,487 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,537 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,588 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,639 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,689 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,740 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,791 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,841 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,892 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,943 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:44,993 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,044 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,094 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,145 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,195 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,246 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,297 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,347 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,398 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,448 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,498 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,549 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,599 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,650 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,702 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,752 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,803 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,853 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,904 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:45,955 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,005 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,056 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,106 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,157 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,209 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,259 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,310 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,360 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,411 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,462 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,512 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,563 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,613 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,664 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,714 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,765 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,815 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,866 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,917 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:46,969 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,020 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,070 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,121 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,171 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,222 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,272 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,323 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,374 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,424 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,475 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,526 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,576 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,627 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,678 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,729 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,779 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,830 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,881 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,931 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:47,982 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,032 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,083 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,133 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,184 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,234 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,285 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,335 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,386 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,437 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,488 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,538 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,589 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,639 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,690 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,741 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,791 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,842 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,893 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,943 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:48,994 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,044 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,095 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,146 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,197 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,248 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,298 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,349 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,400 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,450 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,501 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,552 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,602 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,653 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,703 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,754 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,805 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,856 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,907 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:49,958 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,008 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,059 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,109 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,160 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,210 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,261 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,312 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,362 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,413 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,463 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,514 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,565 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,616 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,667 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,717 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,768 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,820 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,871 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,921 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:50,972 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,022 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,072 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,123 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,173 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,223 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,274 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,325 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,375 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,426 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,477 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,528 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,578 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,629 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,681 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,732 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,783 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,833 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,884 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,934 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:51,985 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,036 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,086 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,137 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,188 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,239 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,289 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,340 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,390 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,441 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,492 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,542 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,593 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,644 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,694 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,745 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,795 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,846 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,896 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,947 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:52,997 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,048 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,098 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,149 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,200 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,250 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,301 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,351 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,402 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,452 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,503 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,554 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,604 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,655 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,705 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,756 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,806 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,857 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,908 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:53,958 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,009 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,059 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,110 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,160 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,211 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,262 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,312 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,363 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,414 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,464 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,515 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,565 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,616 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,666 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,717 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,767 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,818 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,868 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,919 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:54,970 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,020 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,071 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,122 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,172 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,223 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,273 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,324 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,375 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,425 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,476 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,527 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,582 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,637 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,688 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,738 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,789 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,839 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,891 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,941 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:55,992 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,043 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,093 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,144 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,194 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,245 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,295 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,346 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,398 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,448 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,499 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,549 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,600 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,650 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,701 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,752 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,803 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,853 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,904 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:56,955 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,006 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,056 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,106 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,157 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,207 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,264 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,315 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,365 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,415 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,466 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,517 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,567 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,618 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,668 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,719 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,770 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,820 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,871 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,921 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:57,972 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,022 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,072 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,123 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,174 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,224 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,275 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,325 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,376 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,426 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,450 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...68, "request_id": null}' [144 bytes]
+2026-03-16 21:04:58,450 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...83, "request_id": null}' [185 bytes]
+2026-03-16 21:04:58,450 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=144 bytes
+2026-03-16 21:04:58,450 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:58,451 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:58,451 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:04:58,451 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:58,451 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=2 after put
+2026-03-16 21:04:58,477 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=2 before get
+2026-03-16 21:04:58,477 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:58,477 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,477 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:58,477 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=GAME_RESUME
+2026-03-16 21:04:58,477 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'GAME_RESUME', 'message': 'Game resumed'}
+2026-03-16 21:04:58,478 - mmg.terminal - INFO - [TERMINAL] event_type=GAME_RESUME, current game_state=PAUSED
+2026-03-16 21:04:58,478 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:58,478 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:58,478 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:58,479 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 275.7381467819214}
+2026-03-16 21:04:58,479 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:58,479 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:58,479 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 275.7381467819214
+2026-03-16 21:04:58,530 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,582 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,633 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,683 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,733 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,784 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,834 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,885 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,936 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:58,987 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,038 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,088 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,139 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,190 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,241 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,291 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,342 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,393 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,443 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,457 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...47, "request_id": null}' [184 bytes]
+2026-03-16 21:04:59,458 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:04:59,458 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:04:59,458 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:04:59,494 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:04:59,495 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,495 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:04:59,495 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:04:59,495 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 274.7306025028229}
+2026-03-16 21:04:59,496 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:04:59,496 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:04:59,496 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 274.7306025028229
+2026-03-16 21:04:59,547 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,598 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,651 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,703 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,754 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,804 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,855 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,905 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:04:59,956 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,007 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,058 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,108 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,159 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,209 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,260 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,310 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,361 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,413 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,459 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...38, "request_id": null}' [184 bytes]
+2026-03-16 21:05:00,459 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:05:00,459 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:00,459 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:00,463 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:00,464 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,464 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:00,464 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:00,464 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 273.7293162345886}
+2026-03-16 21:05:00,464 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:00,465 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:00,465 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 273.7293162345886
+2026-03-16 21:05:00,516 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,567 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,617 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,668 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,718 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,769 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,820 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,870 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,921 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:00,972 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,023 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,074 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,124 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,175 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,225 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,276 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,326 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,377 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,428 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,474 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...32, "request_id": null}' [184 bytes]
+2026-03-16 21:05:01,474 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:05:01,474 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:01,474 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:01,478 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:01,478 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,478 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:01,479 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:01,479 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 272.7144236564636}
+2026-03-16 21:05:01,479 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:01,479 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:01,479 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 272.7144236564636
+2026-03-16 21:05:01,530 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,581 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,631 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,682 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,733 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,784 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,834 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,885 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,936 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:01,986 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,037 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,087 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,138 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,189 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,240 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,240 - websockets.client - DEBUG - > PING 72 e0 59 f1 [binary, 4 bytes]
+2026-03-16 21:05:02,240 - websockets.client - DEBUG - % sent keepalive ping
+2026-03-16 21:05:02,241 - websockets.client - DEBUG - < PING ea f2 72 5e [binary, 4 bytes]
+2026-03-16 21:05:02,241 - websockets.client - DEBUG - > PONG ea f2 72 5e [binary, 4 bytes]
+2026-03-16 21:05:02,241 - websockets.client - DEBUG - < PONG 72 e0 59 f1 [binary, 4 bytes]
+2026-03-16 21:05:02,242 - websockets.client - DEBUG - % received keepalive pong
+2026-03-16 21:05:02,290 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,341 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,391 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,442 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,475 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...92, "request_id": null}' [185 bytes]
+2026-03-16 21:05:02,476 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:05:02,476 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:02,476 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:02,493 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:02,493 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,493 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:02,493 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:02,493 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 271.7131164073944}
+2026-03-16 21:05:02,494 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:02,494 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:02,494 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 271.7131164073944
+2026-03-16 21:05:02,545 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,596 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,646 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,697 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,747 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,798 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,849 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,900 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:02,950 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,001 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,052 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,103 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,153 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,204 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,255 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,305 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,355 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,406 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,456 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,490 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...63, "request_id": null}' [186 bytes]
+2026-03-16 21:05:03,490 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:05:03,490 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:03,491 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:03,507 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:03,507 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,508 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:03,508 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:03,508 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 270.69767904281616}
+2026-03-16 21:05:03,508 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:03,509 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:03,509 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 270.69767904281616
+2026-03-16 21:05:03,560 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,610 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,661 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,711 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,762 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,812 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,863 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,914 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:03,965 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,016 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,067 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,117 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,168 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,218 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,269 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,320 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,370 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,421 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,472 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,507 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...65, "request_id": null}' [183 bytes]
+2026-03-16 21:05:04,507 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=183 bytes
+2026-03-16 21:05:04,507 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:04,508 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:04,522 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:04,523 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,523 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:04,523 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:04,523 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 269.68125581741333}
+2026-03-16 21:05:04,523 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:04,524 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:04,524 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 269.68125581741333
+2026-03-16 21:05:04,575 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,625 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,676 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,726 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,777 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,828 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,879 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,930 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:04,980 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,031 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,082 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,132 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,183 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,233 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,284 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,335 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,386 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,436 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,486 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,509 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...68, "request_id": null}' [186 bytes]
+2026-03-16 21:05:05,509 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:05:05,509 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:05,509 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:05,537 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:05,537 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,537 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:05,538 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:05,538 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 268.67937564849854}
+2026-03-16 21:05:05,538 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:05,538 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:05,539 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 268.67937564849854
+2026-03-16 21:05:05,589 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,640 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,691 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,741 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,792 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,842 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,893 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,944 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:05,994 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,045 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,096 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,146 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,197 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,247 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,298 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,348 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,399 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,450 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,500 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,524 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...65, "request_id": null}' [185 bytes]
+2026-03-16 21:05:06,524 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:05:06,524 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:06,524 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:06,551 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:06,551 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,551 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:06,552 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:06,552 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 267.66398882865906}
+2026-03-16 21:05:06,552 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:06,552 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:06,552 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 267.66398882865906
+2026-03-16 21:05:06,604 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,655 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,705 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,756 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,806 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,857 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,908 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:06,960 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,011 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,062 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,112 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,163 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,214 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,264 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,315 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,365 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,416 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,466 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,517 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,541 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...22, "request_id": null}' [185 bytes]
+2026-03-16 21:05:07,541 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:05:07,541 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:07,542 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:07,567 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:07,568 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,568 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:07,568 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:07,568 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 266.6474723815918}
+2026-03-16 21:05:07,568 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:07,569 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:07,569 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 266.6474723815918
+2026-03-16 21:05:07,620 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,670 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,721 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,772 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,823 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,873 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,924 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:07,974 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,025 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,075 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,126 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,177 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,227 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,278 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,328 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,379 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,430 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,480 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,531 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,542 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...77, "request_id": null}' [186 bytes]
+2026-03-16 21:05:08,542 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:05:08,542 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:08,543 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:08,582 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:08,582 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,582 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:08,583 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:08,583 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 265.64587664604187}
+2026-03-16 21:05:08,583 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:08,583 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:08,583 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 265.64587664604187
+2026-03-16 21:05:08,634 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,685 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,735 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,786 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,836 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,887 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,938 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:08,989 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,040 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,091 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,142 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,193 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,244 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,295 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,345 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,396 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,446 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,497 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,547 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,557 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...15, "request_id": null}' [185 bytes]
+2026-03-16 21:05:09,557 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:05:09,557 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:09,558 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:09,598 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:09,598 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,598 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:09,599 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:09,599 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 264.6309847831726}
+2026-03-16 21:05:09,599 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:09,600 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:09,600 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 264.6309847831726
+2026-03-16 21:05:09,650 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,701 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,752 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,803 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,853 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,904 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:09,957 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,008 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,059 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,109 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,160 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,211 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,262 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,312 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,363 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,413 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,464 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,514 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,560 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...74, "request_id": null}' [184 bytes]
+2026-03-16 21:05:10,560 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=184 bytes
+2026-03-16 21:05:10,560 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:10,561 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:10,565 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:10,565 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,565 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:10,565 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:10,566 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 263.6277825832367}
+2026-03-16 21:05:10,566 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:10,567 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:10,567 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 263.6277825832367
+2026-03-16 21:05:10,618 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,668 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,719 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,769 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,820 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,871 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,921 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:10,972 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,022 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,073 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,123 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,173 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,224 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,275 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,326 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,376 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,427 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,477 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,528 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,573 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...44, "request_id": null}' [185 bytes]
+2026-03-16 21:05:11,573 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:05:11,573 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:11,574 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:11,578 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:11,578 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,579 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:11,579 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:11,579 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 262.61480808258057}
+2026-03-16 21:05:11,579 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:11,580 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:11,581 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 262.61480808258057
+2026-03-16 21:05:11,631 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,682 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,732 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,783 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,834 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,885 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,936 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:11,987 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,037 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,088 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,139 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,190 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,241 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,293 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,344 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,394 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,445 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,495 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,546 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,574 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...45, "request_id": null}' [185 bytes]
+2026-03-16 21:05:12,575 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:05:12,575 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:12,575 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:12,596 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:12,596 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,596 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:12,597 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:12,597 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 261.6138801574707}
+2026-03-16 21:05:12,597 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:12,597 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:12,598 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 261.6138801574707
+2026-03-16 21:05:12,648 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,699 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,750 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,802 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,852 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,903 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:12,954 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,004 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,055 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,105 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,156 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,207 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,258 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,308 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,359 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,410 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,461 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,512 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,563 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,575 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...66, "request_id": null}' [186 bytes]
+2026-03-16 21:05:13,575 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:05:13,575 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:13,575 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:13,614 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:13,614 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,614 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:13,615 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:13,615 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 260.61300325393677}
+2026-03-16 21:05:13,615 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:13,615 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:13,616 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 260.61300325393677
+2026-03-16 21:05:13,666 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,716 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,767 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,818 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,868 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,919 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:13,969 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,019 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,070 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,121 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,171 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,222 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,273 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,324 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,375 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,426 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,476 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,528 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,578 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...72, "request_id": null}' [186 bytes]
+2026-03-16 21:05:14,578 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:05:14,578 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,578 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:14,579 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:14,629 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:14,629 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,629 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:14,630 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:14,630 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 259.61013436317444}
+2026-03-16 21:05:14,630 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:14,630 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:14,631 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 259.61013436317444
+2026-03-16 21:05:14,681 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,732 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,782 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,833 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,883 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,934 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:14,984 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,035 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,085 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,136 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,186 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,237 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,287 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,338 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,388 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,439 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,489 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,540 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,591 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,592 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...28, "request_id": null}' [185 bytes]
+2026-03-16 21:05:15,592 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=185 bytes
+2026-03-16 21:05:15,592 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:15,592 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:15,641 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:15,641 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,642 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:15,642 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:15,642 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 258.59672141075134}
+2026-03-16 21:05:15,642 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:15,642 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:15,642 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 258.59672141075134
+2026-03-16 21:05:15,693 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,743 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,793 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,844 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,895 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,946 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:15,997 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,048 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,099 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,149 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,200 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,250 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,301 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,351 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,401 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,452 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,503 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,553 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,604 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,608 - websockets.client - DEBUG - < TEXT '{"type": "GAME_EVENT", "payload": {"event_type"...14, "request_id": null}' [186 bytes]
+2026-03-16 21:05:16,608 - mmg.client - DEBUG - [CONNECTOR] Received message: type=GAME_EVENT, size=186 bytes
+2026-03-16 21:05:16,608 - mmg.client - INFO - [CONNECTOR] Received: GAME_EVENT
+2026-03-16 21:05:16,609 - mmg.client - DEBUG - [CONNECTOR] Queue put: depth=1 after put
+2026-03-16 21:05:16,655 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=1 before get
+2026-03-16 21:05:16,655 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,655 - mmg.client - INFO - [API] Routing GAME_EVENT to 1 callbacks
+2026-03-16 21:05:16,655 - mmg.terminal - DEBUG - [HANDLERS] Handling game_event: event_type=TIMER_UPDATE
+2026-03-16 21:05:16,655 - mmg.terminal - INFO - [TERMINAL] _on_game_event called: {'event_type': 'TIMER_UPDATE', 'message': 'Timer update', 'remaining_seconds': 257.58017110824585}
+2026-03-16 21:05:16,655 - mmg.terminal - INFO - [TERMINAL] event_type=TIMER_UPDATE, current game_state=RUNNING
+2026-03-16 21:05:16,656 - mmg.terminal - INFO - [TERMINAL] Updated game_state to: RUNNING
+2026-03-16 21:05:16,656 - mmg.terminal - INFO - [TERMINAL] Updated remaining_seconds to: 257.58017110824585
+2026-03-16 21:05:16,706 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,757 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,807 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,858 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,909 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:16,960 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:17,010 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:17,060 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:17,111 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:17,162 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:17,212 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:17,263 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get
+2026-03-16 21:05:17,313 - mmg.client - DEBUG - [CONNECTOR] Queue get: depth=0 before get

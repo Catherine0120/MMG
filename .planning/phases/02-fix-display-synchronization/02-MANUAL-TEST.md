@@ -23,19 +23,28 @@ This document provides step-by-step manual testing procedures to verify that the
 
 ```bash
 cd "D:\Desktop\Catherine\6 Princeton University\Quant Lab\MMG"
-python exchange/start_exchange.py
+python scripts/start_exchange.py --config examples/game_config.json
 ```
 
 **Expected output:**
 - Server starts on default port (check console for port number)
 - No errors in console
 
+**If port 8765 is already in use:**
+```bash
+# Find and kill the existing process
+netstat -ano | findstr :8765
+taskkill /PID <PID> /F
+```
+
 ### 2. Launch Terminal
 
 ```bash
 cd "D:\Desktop\Catherine\6 Princeton University\Quant Lab\MMG"
-python excel_ui/start_terminal.py
+python scripts/start_terminal.py --user Alice
 ```
+
+**Note:** You can use any username (e.g., Alice, Bob, Trader1). Optional: `--host localhost --port 8765` if using non-default settings.
 
 **Expected output:**
 - Excel opens with MMG terminal workbook
@@ -141,7 +150,7 @@ python excel_ui/start_terminal.py
 
 **Steps:**
 1. Close terminal if running
-2. Launch terminal: `python excel_ui/start_terminal.py`
+2. Launch terminal: `python scripts/start_terminal.py`
 3. Observe console output during startup
 
 **Expected Results:**
